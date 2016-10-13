@@ -11,15 +11,16 @@ An example JSON file from the RETURNN paper shows a simple bidirectional LSTM RN
 "bw_1" : { "class":"rec", "n_out":300, "direction":−1, "from" : ["fw_0", "bw_0"]},
 "output" : { "class":"softmax","from" : ["fw_1", "bw_1"]}}
 ```
-The main parameter that is to be added/modified to make this into seq2seq are:
+The main parameters that are to be added/modified to make this into seq2seq are:
 * **encoder** : This has to be specified in the decoder network to denote which layers' final states are used as the encoder to initialize the hidden state of the decoder in the encoder-decoder network. It is specified as a list of layers that form the encoder.
+* **from** : For the decoder, "from" has to be "null" always.
 
 Specifying these would give you the simplest seq2seq system without attention. It would look like what's shown below:
 ```json
 {"fw_0" : { "class":"rec", "n_out":300, "direction":1 },
 "bw_0" : { "class":"rec", "n_out":300, "direction":−1 },
-"fw_1" : { "class":"rec", "n_out":300,"direction":1, "from" : ["fw_0", "bw_0"], "encoder":["fw_0","bw_0"]},
-"bw_1" : { "class":"rec", "n out":300, "direction":−1, "from" : ["fw_0", "bw_0"], "encoder":["fw_0","bw_0"]},
+"fw_1" : { "class":"rec", "n_out":300,"direction":1, "from" : "null", "encoder":["fw_0","bw_0"]},
+"bw_1" : { "class":"rec", "n out":300, "direction":−1, "from" : "null", "encoder":["fw_0","bw_0"]},
 "output" : { "class":"softmax", "from" : ["fw_1", "bw_1"]}}
 ```
 If you would like to include attention as well, the following additional parameters are necessary:
