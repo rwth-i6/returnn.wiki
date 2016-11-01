@@ -26,6 +26,5 @@ Specifying these would give you the simplest seq2seq system without attention. I
 An important thing to note here is that the decoder should have the parameter "n_out" as exactly the same as sum("n_out") of all layers specified as the "encoder". This is the reason we have 600 units for "fw_1" and "bw_1".
 
  
-If you would like to include attention as well, the following additional parameters are necessary:
-* **base**: The layer that attention mechanism uses as its base. If you don't specify this parameter, encoder is taken as the base.
-* **recurrent_transform**: If this parameter is set to "attention_list", then attention is enabled for the layer.
+If you would like to include attention as well, the following page details the required parameters:   
+[[Attention Parameters]]
