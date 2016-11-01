@@ -1,4 +1,3 @@
-# Sequence to Sequence Learning using RETURNN
 
 RETURNN is a highly configurable neural network training software. This is a tutorial to configure Sequence to Sequence Learning for Speech/Handwriting recognition using RETURNN. It can be achieved by configuring the json file with slight changes and some new parameters as explained below.
 
