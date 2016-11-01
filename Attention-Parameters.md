@@ -1,4 +1,4 @@
-# Attention parameters
+
 ***Mandatory parameters***
 * **base**: The layer that attention mechanism uses as its base. If you don't specify this parameter, encoder is taken as the base.
 * **recurrent_transform**: If this parameter is set to "attention_list", then attention is enabled for the layer.
