@@ -1,3 +1,5 @@
+This is for the Theano backend. The settings are not compatible with the TensorFlow backend.
+The settings are meant for the rec-layer.
 
 ***Mandatory parameters***
 * **base**: The layer that attention mechanism uses as its base. If you don't specify this parameter, encoder is taken as the base.
