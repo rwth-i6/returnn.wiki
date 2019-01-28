@@ -1,3 +1,3 @@
-Welcome to the returnn wiki!
+Welcome to the RETURNN wiki!
 
 [[Tutorials]]
