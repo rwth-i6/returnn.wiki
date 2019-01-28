@@ -26,4 +26,4 @@ An important thing to note here is that the decoder should have the parameter "n
 
  
 If you would like to include attention as well, the following page details the required parameters:   
-[[Attention Parameters]]
+[[Theano Attention Parameters]]
