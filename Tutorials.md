@@ -1,1 +1,1 @@
-[[Sequence to Sequence Learning with RETURNN]]
+[[Theano Sequence to Sequence Learning with RETURNN]]
