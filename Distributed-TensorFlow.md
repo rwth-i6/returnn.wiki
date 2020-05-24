@@ -9,3 +9,7 @@
 * [`MultiWorkerMirroredStrategy`](https://www.tensorflow.org/api_docs/python/tf/distribute/experimental/MultiWorkerMirroredStrategy#__init__)
 * [Multi-worker training with Keras](https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras)
 * `MultiDeviceIterator`
+
+## `TF_CONFIG`
+
+Environment variable, used by TensorFlow (always? or in what cases?) to setup distributed sessions (?).
