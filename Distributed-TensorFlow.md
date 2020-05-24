@@ -35,6 +35,7 @@ There might be one master (or chief) instance, which takes care of everything (i
 Or the other instances might also do everything (or most things) on their own but then synchronize somehow with each other.
 
 * Replica
+* Distributed strategy (and `DistributedStrategy`)
 * Worker and chief (master) (and maybe parameter server): These are the roles of one instance of your program on one nodes.
 * Cluster resolver: E.g. for GCE, it will automatically figure out the environment, how much nodes there are, and derive the number of workers, and their addresses, for the `ClusterSpec` (see below).
 
