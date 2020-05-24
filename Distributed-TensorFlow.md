@@ -49,6 +49,7 @@ Usually it will be a worker.
 A chief is a worker which does a bit more, like saving the checkpoint (like rank 0 in MPI).
 * `index`: int.
 This task index corresponds to the *rank* in [MPI terminology](https://github.com/horovod/horovod/blob/master/docs/concepts.rst).
+Although it is counted per-type. I.e. there is both a chief with index 0 and a worker with index 0.
 
 ## Server
 
