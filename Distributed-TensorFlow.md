@@ -16,3 +16,47 @@ This wiki page here is fully about the TF builtin features. This is less about R
 ## `TF_CONFIG`
 
 Environment variable, used by TensorFlow (always? or in what cases?) to setup distributed sessions (?).
+
+Example ([via](https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras)):
+```
+os.environ['TF_CONFIG'] = json.dumps({
+    'cluster': {
+        'worker': ["localhost:12345", "localhost:23456"]
+    },
+    'task': {'type': 'worker', 'index': 0}
+})
+```
+
+This is a dict, having these entries:
+
+### `cluster`
+
+This is a [`tf.train.ClusterSpec`](https://www.tensorflow.org/api_docs/python/tf/train/ClusterSpec).
+
+Dict containing:
+
+* `worker`: list of strings (host:port)
+But what port?
+
+I think this `cluster` definition would be shared for all nodes?
+
+### `task`
+
+Dict containing:
+
+* `type`: e.g. `'worker'`
+* `index`: int
+
+## Server
+
+[via](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md):
+```
+server = tf.train.Server.create_local_server()
+sess = tf.Session(server.target)
+```
+
+## `shared_name`
+
+(on many operations/tensors, e.g. `initializable_iterator`)
+
+[Example SO question](https://stackoverflow.com/questions/55612210/how-to-use-shared-name-on-initializable-iterator)
