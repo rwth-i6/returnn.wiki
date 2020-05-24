@@ -44,7 +44,9 @@ I think this `cluster` definition would be shared for all nodes?
 
 Dict containing:
 
-* `type`: `'worker'`, `'ps'`) (parameter server), `'evaluator'`, `'chief'` or `'master'`.
+* `type`: `'worker'`, `'ps'` (parameter server), `'evaluator'`, `'chief'` or `'master'`.
+Usually it will be a worker.
+A chief is a worker which does a bit more, like saving the checkpoint (like rank 0 in MPI).
 * `index`: int.
 This task index corresponds to the *rank* in [MPI terminology](https://github.com/horovod/horovod/blob/master/docs/concepts.rst).
 
