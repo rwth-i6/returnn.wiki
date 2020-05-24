@@ -1,5 +1,11 @@
 ## Resources
 
-* [Tensorflow examples: deploy: distributed TensorFlow](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md)
+* [RETURNN: New dataset pipeline: draft](https://github.com/rwth-i6/returnn/issues/292) (mostly about the dataset logic, but is related to distributed training, and also partly covers that)
+* [TensorFlow examples: deploy: distributed TensorFlow](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md)
 * [Google Cloud doc: `TF_CONFIG` for distributed training](https://cloud.google.com/ai-platform/training/docs/distributed-training-details)
 * [Tensor2Tensor: distributed training](https://github.com/tensorflow/tensor2tensor/blob/master/docs/distributed_training.md)
+* [TensorFlow ecosystem: distributed TensorFlow](https://github.com/tensorflow/ecosystem#distributed-tensorflow)
+* [`tf.distribute.Server`](https://www.tensorflow.org/api_docs/python/tf/distribute/Server)
+* [`MultiWorkerMirroredStrategy`](https://www.tensorflow.org/api_docs/python/tf/distribute/experimental/MultiWorkerMirroredStrategy#__init__)
+* [Multi-worker training with Keras](https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras)
+* `MultiDeviceIterator`
