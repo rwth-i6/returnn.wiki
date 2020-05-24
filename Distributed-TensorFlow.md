@@ -1,3 +1,6 @@
+Related is [multi GPU training in RETURNN via Horovod](https://returnn.readthedocs.io/en/latest/advanced/multi_gpu.html), but this is an orthogonal implementation to what TF itself provides.
+This wiki page here is fully about the TF builtin features.
+
 ## Resources
 
 * [RETURNN: New dataset pipeline: draft](https://github.com/rwth-i6/returnn/issues/292) (mostly about the dataset logic, but is related to distributed training, and also partly covers that)
