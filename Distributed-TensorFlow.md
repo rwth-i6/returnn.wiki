@@ -8,7 +8,7 @@
 * [`tf.distribute.Server`](https://www.tensorflow.org/api_docs/python/tf/distribute/Server)
 * [`MultiWorkerMirroredStrategy`](https://www.tensorflow.org/api_docs/python/tf/distribute/experimental/MultiWorkerMirroredStrategy#__init__)
 * [Multi-worker training with Keras](https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras)
-* `MultiDeviceIterator`
+* `MultiDeviceIterator` (see code for insights)
 
 ## `TF_CONFIG`
 
