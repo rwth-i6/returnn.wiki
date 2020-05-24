@@ -69,3 +69,4 @@ sess = tf.Session(server.target)
 ## `remote_call`
 
 Not sure...
+(Used by `MultiDeviceIterator`.)
