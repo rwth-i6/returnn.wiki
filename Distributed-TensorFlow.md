@@ -91,7 +91,8 @@ sess = tf.Session(server.target)
 
 (on many operations/tensors, e.g. `initializable_iterator`)
 
-[Example SO question](https://stackoverflow.com/questions/55612210/how-to-use-shared-name-on-initializable-iterator)
+[`make_initializable_iterator` SO question](https://stackoverflow.com/questions/55612210/how-to-use-shared-name-on-initializable-iterator),
+[my SO question](https://stackoverflow.com/questions/61993100/shared-name-for-tensorflow-operations).
 
 ## `remote_call` TF op
 
