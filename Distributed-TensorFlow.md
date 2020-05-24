@@ -15,6 +15,28 @@ This wiki page here is fully about the TF builtin features. This is less about R
 * `remote_call`
 * [DeepMind: TF-Replicator: Distributed Machine Learning for Researchers](https://deepmind.com/blog/article/tf-replicator-distributed-machine-learning) ([paper](https://arxiv.org/pdf/1902.00465.pdf))
 
+## Terminology
+
+There is a lot of new terminology around multi-GPU training, or distributed TensorFlow.
+It also can differ between framework (e.g. MPI or PyTorch have similar concepts but with partly different terminology).
+
+Multi-GPU training (or also multi-TPU) can be on a single computer, or across multiple, where each computer can have multiple GPUs (devices).
+In the case of multiple computers, this would usually be managed via some cluster engine.
+A cluster engine manages a collection of computers, each having some computing resources (CPUs, GPUs, memory), and specifically it manages the queueing of jobs on them. The jobs has certain restrictions (use N CPUs, M GPUs, some specific amount of memory, run up to T hours).
+In our case, we mostly use Sun Grid Engine (SGE) (later renamed to Oracle Grid Engine). TensorFlow has official support for Google Compute Engine, Slurm, and some others but not SGE. But this is not so problematic.
+In SGE, every computer is called a *node*. We adopt this terminology.
+A node in our cluster has usually 4 GPUs. Multiple jobs can run on a single node, if not all resources are used by a single job.
+(SGE specific: A job can also run across multiple nodes, via the `-pe` option for `qsub`. This is the parallel environments feature. See [here](https://returnn.readthedocs.io/en/latest/advanced/multi_gpu.html) for an example. You need this if you want to do multi-node-multi-GPU training.)
+
+You must run at least one instance of your program per node.
+In practice, we will likely run one instance per GPU device per node, so each instance will have access to a single GPU.
+The instances will communicate somehow with each other (e.g. using Horovod or distributed TensorFlow; this is what this wiki page will cover; internally via NCCL or MPI or GRPC or so).
+There might be one master (or chief) instance, which takes care of everything (initializing the computation graph, loading data, saving checkpoints, etc), and all the other instances will just idle around and wait for commands by the master.
+Or the other instances might also do everything (or most things) on their own but then synchronize somehow with each other.
+
+* Replica
+* Worker and chief (master) (and maybe parameter server): These are the roles of one instance of your program on one nodes.
+
 ## `TF_CONFIG`
 
 Environment variable, used by TensorFlow (always? or in what cases?) to setup distributed sessions (?).
@@ -53,7 +75,9 @@ A chief is a worker which does a bit more, like saving the checkpoint (like rank
 This task index corresponds to the *rank* in [MPI terminology](https://github.com/horovod/horovod/blob/master/docs/concepts.rst).
 Although it is counted per-type. I.e. there is both a chief with index 0 and a worker with index 0.
 
-## Server
+## TF server
+
+For TF sessions.
 
 [via](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md):
 ```
@@ -61,13 +85,13 @@ server = tf.train.Server.create_local_server()
 sess = tf.Session(server.target)
 ```
 
-## `shared_name`
+## `shared_name` argument for TF ops
 
 (on many operations/tensors, e.g. `initializable_iterator`)
 
 [Example SO question](https://stackoverflow.com/questions/55612210/how-to-use-shared-name-on-initializable-iterator)
 
-## `remote_call`
+## `remote_call` TF op
 
 Not sure...
 (Used by `MultiDeviceIterator`.)
