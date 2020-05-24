@@ -44,8 +44,9 @@ I think this `cluster` definition would be shared for all nodes?
 
 Dict containing:
 
-* `type`: e.g. `'worker'`
-* `index`: int
+* `type`: `'worker'`, `'ps'`) (parameter server), `'evaluator'`, `'chief'` or `'master'`.
+* `index`: int.
+This task index corresponds to the *rank* in [MPI terminology](https://github.com/horovod/horovod/blob/master/docs/concepts.rst).
 
 ## Server
 
