@@ -13,7 +13,7 @@ This wiki page here is fully about the TF builtin features. This is less about R
 * [Multi-worker training with Keras](https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras)
 * `MultiDeviceIterator` (see code for insights)
 * `remote_call`
-* [DeepMind: TF-Replicator: Distributed Machine Learning for Researchers](https://deepmind.com/blog/article/tf-replicator-distributed-machine-learning) ([paper](https://arxiv.org/pdf/1902.00465.pdf))
+* [DeepMind: TF-Replicator: Distributed Machine Learning for Researchers](https://deepmind.com/blog/article/tf-replicator-distributed-machine-learning) ([paper](https://arxiv.org/pdf/1902.00465.pdf), [resulting TF RFC](https://github.com/tensorflow/community/blob/master/rfcs/20181016-replicator.md))
 
 ## Terminology
 
