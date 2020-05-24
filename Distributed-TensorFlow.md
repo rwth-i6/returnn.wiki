@@ -12,6 +12,7 @@ This wiki page here is fully about the TF builtin features. This is less about R
 * [`MultiWorkerMirroredStrategy`](https://www.tensorflow.org/api_docs/python/tf/distribute/experimental/MultiWorkerMirroredStrategy#__init__)
 * [Multi-worker training with Keras](https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras)
 * `MultiDeviceIterator` (see code for insights)
+* `remote_call`
 
 ## `TF_CONFIG`
 
@@ -64,3 +65,7 @@ sess = tf.Session(server.target)
 (on many operations/tensors, e.g. `initializable_iterator`)
 
 [Example SO question](https://stackoverflow.com/questions/55612210/how-to-use-shared-name-on-initializable-iterator)
+
+## `remote_call`
+
+Not sure...
