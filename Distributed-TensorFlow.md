@@ -21,13 +21,13 @@ This wiki page here is fully about the TF builtin features. This is less about R
 There is a lot of new terminology around multi-GPU training, or distributed TensorFlow.
 It also can differ between framework (e.g. MPI or PyTorch have similar concepts but with partly different terminology).
 
-Multi-GPU training (or also multi-TPU) can be on a single computer, or across multiple, where each computer can have multiple GPUs (devices).
-In the case of multiple computers, this would usually be managed via some cluster engine.
-A cluster engine manages a collection of computers, each having some computing resources (CPUs, GPUs, memory), and specifically it manages the queueing of jobs on them. The jobs has certain restrictions (use N CPUs, M GPUs, some specific amount of memory, run up to T hours).
+Multi-GPU training (or also multi-TPU) can be on a single machine (computer), or across multiple, where each machine can have multiple GPUs (devices).
+In the case of multiple machines, this would usually be managed via some cluster engine.
+A cluster engine manages a collection of machines, each having some computing resources (CPUs, GPUs, memory), and specifically it manages the queueing of jobs (processes - instance of a program) on them. The jobs has certain restrictions (use N CPUs, M GPUs, some specific amount of memory, run up to T hours).
 In our case, we mostly use Sun Grid Engine (SGE) (later renamed to Oracle Grid Engine). TensorFlow has official support for Google Compute Engine (GCE), Slurm, and some others but not SGE. But this is not so problematic.
 In SGE, every computer is called a *node*. We adopt this terminology.
 A node in our cluster has usually 4 GPUs. Multiple jobs can run on a single node, if not all resources are used by a single job.
-(SGE specific: A job can also run across multiple nodes, via the `-pe` option for `qsub`. This is the parallel environments feature. See [here](https://returnn.readthedocs.io/en/latest/advanced/multi_gpu.html) for an example. You need this if you want to do multi-node-multi-GPU training.)
+(SGE specific: A job can also run across multiple nodes, via the `-pe` option for `qsub`, which will effectively run one process per node (in parallel). This is the parallel environments feature. See [here](https://returnn.readthedocs.io/en/latest/advanced/multi_gpu.html) for an example. You need this if you want to do multi-node-multi-GPU training.)
 
 You must run at least one instance of your program per node.
 In practice, we will likely run one instance per GPU device per node, so each instance will have access to a single GPU.
