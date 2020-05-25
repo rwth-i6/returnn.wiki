@@ -39,7 +39,12 @@ See also the [glossary of `tf.distribute`](https://www.tensorflow.org/api_docs/p
 And the [distributed TensorFlow deploy example](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md), which also covers the terminology and an overview.
 
 * *Device*: A (single, specific) GPU (or also TPU).
-* *Worker* and *chief* (*master*) (and maybe *parameter server*): These are the roles of one instance of your program on one nodes. Or also the *task types*. Sometimes also *job name*. Or *host*.
+* *Worker* and *chief* (*master*) (and maybe *parameter server*): These are the roles of one instance of your program on one nodes. *worker* is an instance of a *task*, or *task type*, or sometimes also *job name*, or *host*.
+* *Worker*: This task will execute a single train step (on one copy of the model).
+* *Chief* (*master*): This task is a *worker* with some extra responsibilities such as saving the checkpoint.
+* *Parameter servers*: These are machines that hold a single copy of parameters/variables.
+They don't have much to do, except for managing all reads/writes to the variables.
+This is usually used for async training, as all other workers would access the parameter server(s) in an async way.
 * *Host*: Can mean a machine, or a specific process. Mostly refers to the TF server, specified via the address it is reachable under (`"<host>:<port>"`).
 * *Distributed strategy* (and `DistributedStrategy`)
 * *Replica*: One copy of the model (parameters and computation graph), running on one slice of the input data.
