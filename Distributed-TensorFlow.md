@@ -50,7 +50,8 @@ This is usually used for async training, as all other workers would access the p
 * *Replica*: One copy of the model (parameters and computation graph), running on one slice of the input data.
 Right now each replica is executed on its own worker device.
 A replica may span multiple worker devices (for model parallelism).
-* *Cluster*: A collection of *tasks*, i.e. collection of machines (more specifically running TF servers, reachable under `"<host>:<port>"`. This is described via `ClusterSpec` (see below).
+* *Cluster*: A collection of *tasks*, i.e. collection of machines (more specifically running TF servers, reachable under `"<host>:<port>"`, that participate in the distributed execution of a TensorFlow graph.
+This is described via `ClusterSpec` (see below).
 * *Task*: Basically this is equivalent to one instance of the program, i.e. one process. This is in the context of `ClusterSpec` and when running a TF server.
 Sometimes also referred to as *job*. Do not confuse this with the cluster job. A single cluster job (e.g. via SGE `-pe`) would cover all the TF tasks/jobs which belongs together.
 This specifies one specific instance, i.e. one specific TF server, running on some host, which is reachable under `"<host>:<port>"`.
