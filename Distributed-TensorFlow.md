@@ -99,3 +99,4 @@ sess = tf.Session(server.target)
 
 Not sure...
 (Used by `MultiDeviceIterator`.)
+([StackOverflow question: `remote_call` vs `tf.device`](https://stackoverflow.com/questions/61988958/tf-python-remote-call-vs-tf-device-when-do-you-need-remote-call))
