@@ -86,6 +86,7 @@ For TF sessions.
 server = tf.train.Server.create_local_server()
 sess = tf.Session(server.target)
 ```
+([Difference to standard session](https://stackoverflow.com/questions/61997592/difference-between-standard-session-and-session-to-local-server).)
 
 ## `shared_name` argument for TF ops
 
