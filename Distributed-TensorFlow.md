@@ -3,6 +3,7 @@ Distributed TensorFlow is the official way how multiple machines can remotely co
 Related is [multi GPU training in RETURNN via Horovod](https://returnn.readthedocs.io/en/latest/advanced/multi_gpu.html), but Horovod is an orthogonal implementation to what TF itself provides.
 Related are also the [Tensorpack](https://tensorpack.readthedocs.io/) [TF ZMQ ops](https://github.com/tensorpack/zmq_ops), which also provide a way for remote communication (via [ZeroMQ](https://zeromq.org/)).
 TensorFlow itself uses gRPC (for remote communication) and NCCL (for Nvidia direct GPU transfers).
+([What operators are there for remote communication?](https://stackoverflow.com/questions/61993679/what-operators-are-there-for-remote-communication))
 
 This wiki page here is fully about the TF builtin features. This is less about RETURNN, but mostly an extension for the official TF documentation, or an overview.
 
@@ -98,7 +99,7 @@ Dict containing:
 * `local`: Not sure...
 
 The `cluster` definition would be shared for all nodes.
-[Why does a TF server needs to know about all other tasks/workers in the cluster?](https://stackoverflow.com/questions/62004631/why-does-a-tf-server-needs-to-know-about-all-other-tasks-workers-in-the-cluster)
+This is used by the TF server.
 
 ### `task`
 
@@ -125,6 +126,9 @@ sess = tf.Session(server.target)
 
 When starting the server, you can choose any port you want.
 But all the ports (and hostnames) must be known in advance, to be able to specify the `ClusterSpec`.
+
+([Is it possible to add a worker on-the-fly?](https://stackoverflow.com/questions/62005656/possible-to-add-a-worker-on-the-fly)
+[Why does a TF server needs to know about all other tasks/workers in the cluster?](https://stackoverflow.com/questions/62004631/why-does-a-tf-server-needs-to-know-about-all-other-tasks-workers-in-the-cluster))
 
 Usually a single `tf.Session` (client) will connect to one server, although it is possible that multiple clients connect to a single server.
 
