@@ -49,6 +49,8 @@ This specifies one specific instance, i.e. one specific TF server, running on so
 * *Parameter server*: These are machines that hold a single copy of parameters/variables.
 They don't have much to do, except for managing all reads/writes to the variables.
 This is usually used for async training, as all other workers would access the parameter server(s) in an async way.
+This is the default setup for async training in TF. But this is not really necessary in general for async training.
+In RETURNN, we would do async training, but sync directly the models. (Maybe it depends on the specific definition of *async*...)
 * *Host*: Can mean a machine, or a specific process. Mostly refers to the TF server, specified via the address it is reachable under (`"<host>:<port>"`).
 * *Server*: Instance of `tf.train.Server`. This is basically one *host*, or one *task*. Part of a *cluster*. A TF session can connect to a server and then execute commands (sub graphs).
 * *Client*: Instance of `tf.Session` which connects to a server.
