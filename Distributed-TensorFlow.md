@@ -7,6 +7,7 @@ TensorFlow itself uses gRPC (for remote communication) and NCCL (for Nvidia dire
 
 This wiki page here is fully about the TF builtin features. This is less about RETURNN, but mostly an extension for the official TF documentation, or an overview.
 
+
 ## Resources
 
 * [RETURNN: New dataset pipeline: draft](https://github.com/rwth-i6/returnn/issues/292) (mostly about the dataset logic, but is related to distributed training, and also partly covers that)
@@ -23,6 +24,8 @@ This wiki page here is fully about the TF builtin features. This is less about R
 * `MultiDeviceIterator` (see code for insights)
 * `remote_call`
 * [DeepMind: TF-Replicator: Distributed Machine Learning for Researchers](https://deepmind.com/blog/article/tf-replicator-distributed-machine-learning) ([paper](https://arxiv.org/pdf/1902.00465.pdf), [resulting TF RFC](https://github.com/tensorflow/community/blob/master/rfcs/20181016-replicator.md))
+* [StackOverflow question: TensorFlow Master and Worker Service](https://stackoverflow.com/questions/38732502/tensorflow-master-and-worker-service)
+
 
 ## Terminology
 
@@ -73,6 +76,7 @@ Using this API, you can distribute your existing models and training code with m
 Right now each replica is executed on its own worker device.
 A replica may span multiple worker devices (for model parallelism).
 
+
 ## `TF_CONFIG`
 
 Environment variable, used by TensorFlow (always? or in what cases?) to setup distributed sessions (?).
@@ -113,6 +117,7 @@ A chief is a worker which does a bit more, like saving the checkpoint (like rank
 This task index corresponds to the *rank* in [MPI terminology](https://github.com/horovod/horovod/blob/master/docs/concepts.rst).
 Although it is counted per-type. I.e. there is both a chief with index 0 and a worker with index 0.
 
+
 ## TF server
 
 Represents one task, or host, part of a cluster.
@@ -133,12 +138,14 @@ But all the ports (and hostnames) must be known in advance, to be able to specif
 
 Usually a single `tf.Session` (client) will connect to one server, although it is possible that multiple clients connect to a single server.
 
+
 ## `shared_name` argument for TF ops
 
 (on many operations/tensors, e.g. `initializable_iterator`)
 
 [`make_initializable_iterator` SO question](https://stackoverflow.com/questions/55612210/how-to-use-shared-name-on-initializable-iterator),
 [my SO question](https://stackoverflow.com/questions/61993100/shared-name-for-tensorflow-operations).
+
 
 ## `remote_call` TF op
 
