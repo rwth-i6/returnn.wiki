@@ -48,7 +48,9 @@ They don't have much to do, except for managing all reads/writes to the variable
 This is usually used for async training, as all other workers would access the parameter server(s) in an async way.
 * *Host*: Can mean a machine, or a specific process. Mostly refers to the TF server, specified via the address it is reachable under (`"<host>:<port>"`).
 * *Server*: Instance of `tf.train.Server`. This is basically one *host*, or one *task*. Part of a *cluster*. A TF session can connect to a server and then execute commands (sub graphs).
-* *Distributed strategy* (and `DistributedStrategy`)
+* *Distributed strategy*: An instance or subclass / implementation of `tf.distribute.Strategy`.
+This is the TensorFlow API to distribute training across multiple GPUs, multiple machines or TPUs.
+Using this API, you can distribute your existing models and training code with minimal code changes.
 * *Replica*: One copy of the model (parameters and computation graph), running on one slice of the input data.
 Right now each replica is executed on its own worker device.
 A replica may span multiple worker devices (for model parallelism).
