@@ -35,6 +35,9 @@ The instances will communicate somehow with each other (e.g. using Horovod or di
 There might be one master (or chief) instance, which takes care of everything (initializing the computation graph, loading data, saving checkpoints, etc), and all the other instances will just idle around and wait for commands by the master.
 Or the other instances might also do everything (or most things) on their own but then synchronize somehow with each other.
 
+See also the [glossary of `tf.distribute`](https://www.tensorflow.org/api_docs/python/tf/distribute) which partly covers this as well.
+And the [distributed TensorFlow deploy example](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md), which also covers the terminology and an overview.
+
 * *Replica*
 * *Distributed strategy* (and `DistributedStrategy`)
 * *Task*: Basically this is equivalent to one instance of the program, i.e. one process. This is in the context of `ClusterSpec` and when running a TF server.
