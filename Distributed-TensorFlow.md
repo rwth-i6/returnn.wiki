@@ -51,6 +51,9 @@ They don't have much to do, except for managing all reads/writes to the variable
 This is usually used for async training, as all other workers would access the parameter server(s) in an async way.
 * *Host*: Can mean a machine, or a specific process. Mostly refers to the TF server, specified via the address it is reachable under (`"<host>:<port>"`).
 * *Server*: Instance of `tf.train.Server`. This is basically one *host*, or one *task*. Part of a *cluster*. A TF session can connect to a server and then execute commands (sub graphs).
+* *Client*: Instance of `tf.Session` which connects to a server.
+Also a client constructs the computation graph.
+* *Job*: Synonym for *task type* (or also *job name*). A job comprises a list of *tasks*, which typically serve a common purpose. For example `"ps"` or `"worker"`.
 * *Cluster*: A collection of *tasks*, i.e. collection of machines (more specifically running TF servers, reachable under `"<host>:<port>"`, that participate in the distributed execution of a TensorFlow graph.
 This is described via `ClusterSpec` (see below).
 * *Cluster resolver*: E.g. for GCE, it will automatically figure out the environment, how much nodes there are, and derive the number of workers or machines, and their addresses, for the `ClusterSpec` (see below).
@@ -114,6 +117,8 @@ sess = tf.Session(server.target)
 
 When starting the server, you can choose any port you want.
 But all the ports (and hostnames) must be known in advance, to be able to specify the `ClusterSpec`.
+
+Usually a single `tf.Session` (client) will connect to one server, although it is possible that multiple clients connect to a single server.
 
 ## `shared_name` argument for TF ops
 
