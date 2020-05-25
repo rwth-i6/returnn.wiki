@@ -38,13 +38,16 @@ Or the other instances might also do everything (or most things) on their own bu
 See also the [glossary of `tf.distribute`](https://www.tensorflow.org/api_docs/python/tf/distribute) which partly covers this as well.
 And the [distributed TensorFlow deploy example](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md), which also covers the terminology and an overview.
 
-* *Replica*
+* *Device*: A (single, specific) GPU (or also TPU).
+* *Worker* and *chief* (*master*) (and maybe *parameter server*): These are the roles of one instance of your program on one nodes. Or also the *task types*. Sometimes also *job name*.
 * *Distributed strategy* (and `DistributedStrategy`)
+* *Replica*: One copy of the model (parameters and computation graph), running on one slice of the input data.
+Right now each replica is executed on its own worker device.
+A replica may span multiple worker devices (for model parallelism).
 * *Cluster*: A collection of *tasks*, i.e. collection of machines (more specifically running TF servers, reachable under `"<host>:<port>"`. This is described via `ClusterSpec` (see below).
 * *Task*: Basically this is equivalent to one instance of the program, i.e. one process. This is in the context of `ClusterSpec` and when running a TF server.
 Sometimes also referred to as *job*. Do not confuse this with the cluster job. A single cluster job (e.g. via SGE `-pe`) would cover all the TF tasks/jobs which belongs together.
 This specifies one specific instance, i.e. one specific TF server, running on some host, which is reachable under `"<host>:<port>"`.
-* *Worker* and *chief* (*master*) (and maybe *parameter server*): These are the roles of one instance of your program on one nodes. Or also the *task types*. Sometimes also *job name*.
 * *Cluster resolver*: E.g. for GCE, it will automatically figure out the environment, how much nodes there are, and derive the number of workers or machines, and their addresses, for the `ClusterSpec` (see below).
 
 ## `TF_CONFIG`
