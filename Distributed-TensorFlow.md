@@ -1,4 +1,9 @@
+Distributed TensorFlow is the official way how multiple machines can remotely communicate with each other, and how multiple devices (GPUs) can be used.
+
 Related is [multi GPU training in RETURNN via Horovod](https://returnn.readthedocs.io/en/latest/advanced/multi_gpu.html), but Horovod is an orthogonal implementation to what TF itself provides.
+Related are also the [Tensorpack](https://tensorpack.readthedocs.io/) [TF ZMQ ops](https://github.com/tensorpack/zmq_ops), which also provide a way for remote communication (via [ZeroMQ](https://zeromq.org/)).
+TensorFlow itself uses gRPC (for remote communication) and NCCL (for Nvidia direct GPU transfers).
+
 This wiki page here is fully about the TF builtin features. This is less about RETURNN, but mostly an extension for the official TF documentation, or an overview.
 
 ## Resources
