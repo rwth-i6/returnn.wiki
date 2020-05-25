@@ -83,10 +83,11 @@ This is a [`tf.train.ClusterSpec`](https://www.tensorflow.org/api_docs/python/tf
 
 Dict containing:
 
-* `worker`: list of strings (host:port)
-But what port?
+* `worker`: list of strings (`"<host>:<port>"`) of TF servers
+* All other task types (see below) are possible keys as well (`'ps'`, '`chief`', ...).
+* `local`: Not sure...
 
-I think this `cluster` definition would be shared for all nodes?
+The `cluster` definition would be shared for all nodes.
 
 ### `task`
 
@@ -101,14 +102,17 @@ Although it is counted per-type. I.e. there is both a chief with index 0 and a w
 
 ## TF server
 
-For TF sessions.
+Represents one task, or host.
 
-[via](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md):
+Used for TF sessions to connect to (remotely, via gRPC).
+Example ([via](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md)):
 ```
 server = tf.train.Server.create_local_server()
 sess = tf.Session(server.target)
 ```
 ([Difference to standard session](https://stackoverflow.com/questions/61997592/difference-between-standard-session-and-session-to-local-server).)
+
+When starting the server, you can choose any port you want.
 
 ## `shared_name` argument for TF ops
 
