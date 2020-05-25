@@ -21,7 +21,7 @@ This wiki page here is fully about the TF builtin features. This is less about R
 There is a lot of new terminology around multi-GPU training, or distributed TensorFlow.
 It also can differ between framework (e.g. MPI or PyTorch have similar concepts but with partly different terminology).
 
-Multi-GPU training (or also multi-TPU) can be on a single machine (computer), or across multiple, where each machine can have multiple GPUs (devices).
+Multi-GPU training (or also multi-TPU) can be on a single *machine* (*computer*, *host*), or across multiple, where each machine can have multiple GPUs (devices).
 In the case of multiple machines, this would usually be managed via some cluster engine.
 A cluster engine manages a collection of machines, each having some computing resources (CPUs, GPUs, memory), and specifically it manages the queueing of jobs (processes - instance of a program) on them. The jobs has certain restrictions (use N CPUs, M GPUs, some specific amount of memory, run up to T hours).
 In our case, we mostly use Sun Grid Engine (SGE) (later renamed to Oracle Grid Engine). TensorFlow has official support for Google Compute Engine (GCE), Slurm, and some others but not SGE. But this is not so problematic.
@@ -40,9 +40,12 @@ And the [distributed TensorFlow deploy example](https://github.com/tensorflow/ex
 
 * *Replica*
 * *Distributed strategy* (and `DistributedStrategy`)
+* *Cluster*: A collection of *tasks*, i.e. collection of machines (more specifically running TF servers, reachable under `"<host>:<ip>"`. This is described via `ClusterSpec` (see below).
 * *Task*: Basically this is equivalent to one instance of the program, i.e. one process. This is in the context of `ClusterSpec` and when running a TF server.
+Sometimes also referred to as *job*. Do not confuse this with the cluster job. A single cluster job (e.g. via SGE `-pe`) would cover all the TF tasks/jobs which belongs together.
+This specifies one specific instance, i.e. one specific TF server, running on some host, which is reachable under `"<host>:<ip>"`.
 * *Worker* and *chief* (*master*) (and maybe *parameter server*): These are the roles of one instance of your program on one nodes. Or also the *task types*. Sometimes also *job name*.
-* *Cluster resolver*: E.g. for GCE, it will automatically figure out the environment, how much nodes there are, and derive the number of workers, and their addresses, for the `ClusterSpec` (see below).
+* *Cluster resolver*: E.g. for GCE, it will automatically figure out the environment, how much nodes there are, and derive the number of workers or machines, and their addresses, for the `ClusterSpec` (see below).
 
 ## `TF_CONFIG`
 
