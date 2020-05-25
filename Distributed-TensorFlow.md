@@ -98,6 +98,7 @@ Dict containing:
 * `local`: Not sure...
 
 The `cluster` definition would be shared for all nodes.
+[Why does a TF server needs to know about all other tasks/workers in the cluster?](https://stackoverflow.com/questions/62004631/why-does-a-tf-server-needs-to-know-about-all-other-tasks-workers-in-the-cluster)
 
 ### `task`
 
