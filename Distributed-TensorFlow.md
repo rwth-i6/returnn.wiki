@@ -35,10 +35,11 @@ The instances will communicate somehow with each other (e.g. using Horovod or di
 There might be one master (or chief) instance, which takes care of everything (initializing the computation graph, loading data, saving checkpoints, etc), and all the other instances will just idle around and wait for commands by the master.
 Or the other instances might also do everything (or most things) on their own but then synchronize somehow with each other.
 
-* Replica
-* Distributed strategy (and `DistributedStrategy`)
-* Worker and chief (master) (and maybe parameter server): These are the roles of one instance of your program on one nodes.
-* Cluster resolver: E.g. for GCE, it will automatically figure out the environment, how much nodes there are, and derive the number of workers, and their addresses, for the `ClusterSpec` (see below).
+* *Replica*
+* *Distributed strategy* (and `DistributedStrategy`)
+* *Task*: Basically this is equivalent to one instance of the program, i.e. one process. This is in the context of `ClusterSpec` and when running a TF server.
+* *Worker* and *chief* (*master*) (and maybe *parameter server*): These are the roles of one instance of your program on one nodes. Or also the *task types*. Sometimes also *job name*.
+* *Cluster resolver*: E.g. for GCE, it will automatically figure out the environment, how much nodes there are, and derive the number of workers, and their addresses, for the `ClusterSpec` (see below).
 
 ## `TF_CONFIG`
 
