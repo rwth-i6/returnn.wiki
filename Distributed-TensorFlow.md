@@ -47,6 +47,7 @@ And the [distributed TensorFlow deploy example](https://github.com/tensorflow/ex
 They don't have much to do, except for managing all reads/writes to the variables.
 This is usually used for async training, as all other workers would access the parameter server(s) in an async way.
 * *Host*: Can mean a machine, or a specific process. Mostly refers to the TF server, specified via the address it is reachable under (`"<host>:<port>"`).
+* *Server*: Instance of `tf.train.Server`. This is basically one *host*, or one *task*. Part of a *cluster*. A TF session can connect to a server and then execute commands (sub graphs).
 * *Distributed strategy* (and `DistributedStrategy`)
 * *Replica*: One copy of the model (parameters and computation graph), running on one slice of the input data.
 Right now each replica is executed on its own worker device.
