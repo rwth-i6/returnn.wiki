@@ -106,7 +106,7 @@ This is used by the TF server.
 ## `ServerDef`
 
 An instance of `tf.train.ServerDef`, or just a dict.
-This is used by the TF server for initialization.
+This can be used by the TF server for initialization.
 
 This represents a dict, having these entries:
 
@@ -157,6 +157,44 @@ But all the ports (and hostnames) must be known in advance, to be able to specif
 
 Usually a single `tf.Session` (client) will connect to one server, although it is possible that multiple clients connect to a single server.
 
+To start a server, you would create an instance of `tf.train.Server`.
+For that, you must know the definition of the *cluster*, and specify the `ClusterSpec`.
+And the server must know which of the tasks of the cluster it represents itself
+(either you specify a `ServerDef`, or you pass `job_name` and `task_index`).
+
+Example ([via](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md), extended):
+```
+# For all tasks:
+cluster_spec = tf.train.ClusterSpec({
+    "worker": [
+        "worker0.example.com:2222",
+        "worker1.example.com:2222",
+        "worker2.example.com:2222"
+    ],
+    "ps": [
+        "ps0.example.com:2222",
+        "ps1.example.com:2222"
+    ]})
+
+# For each task, for example job_name="worker", task_index=0 (from [0, 1, 2]).
+# Every task runs in its own process, on potentially different machines (hosts).
+server = tf.train.Server(cluster_spec, job_name="worker", task_index=0)
+
+# If in-graph replication, and not the chief, now just do:
+server.join()
+# Otherwise, for between-graph replication, or in-graph replication and we are the chief:
+
+# Build task-specific computation graph here... (between-graph replication)
+# Build whole computation graph ... (in-graph replication)
+
+# Now start the client.
+with tf.compat.v1.Session(server.target) as session:
+  while True:  # training loop
+    # Perform task-specific computation. This might include synchronization. Or uses the parameter server.
+    session.run(...)
+
+  # If we are the chief, save checkpoint.
+```
 
 ## `shared_name` argument for TF ops
 
