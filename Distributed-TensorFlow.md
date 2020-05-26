@@ -52,8 +52,11 @@ And the [distributed TensorFlow deploy example](https://github.com/tensorflow/ex
 
 * *Device*: A (single, specific) GPU (or also TPU).
 * *Task*: Basically this is equivalent to one instance of the program, i.e. one process. This is in the context of `ClusterSpec` and when running a TF server.
-Sometimes also referred to as *job*. Do not confuse this with the cluster job. A single cluster job (e.g. via SGE `-pe`) would cover all the TF tasks/jobs which belongs together.
 This specifies one specific instance, i.e. one specific TF server, running on some host, which is reachable under `"<host>:<port>"`.
+A task has a *task type*, sometimes also referred to as *job*, such as `"worker"` or `"chief"`.
+Within a job (e.g. the workers), there are a number of tasks, and each one has a specific index, determined by the list of all tasks in this job by `ClusterSpec`.
+* *Job*: Synonym for *task type* (or also *job name*). A job comprises a list of *tasks*, which typically serve a common purpose. For example `"ps"` or `"worker"`.
+Do not confuse this with the cluster job. A single cluster job (e.g. via SGE `-pe`) would cover all the TF tasks which belongs together.
 * *Worker* and *chief* (*master*) (and maybe *parameter server*): These are the roles of one instance of your program on one nodes. *worker* is an instance of a *task*, or *task type*, or sometimes also *job name*, or *host*.
 * *Worker*: This task will execute a single train step (on one copy of the model).
 * *Chief* (*master*): This task is a *worker* with some extra responsibilities such as saving the checkpoint.
@@ -66,7 +69,6 @@ In RETURNN, we would do async training, but sync directly the models. (Maybe it 
 * *Server*: Instance of `tf.train.Server`. This is basically one *host*, or one *task*. Part of a *cluster*. A TF session can connect to a server and then execute commands (sub graphs).
 * *Client*: Instance of `tf.Session` which connects to a server.
 Also a client constructs the computation graph.
-* *Job*: Synonym for *task type* (or also *job name*). A job comprises a list of *tasks*, which typically serve a common purpose. For example `"ps"` or `"worker"`.
 * *Cluster*: A collection of *tasks*, i.e. collection of machines (more specifically running TF servers, reachable under `"<host>:<port>"`, that participate in the distributed execution of a TensorFlow graph.
 This is described via `ClusterSpec` (see below).
 * *Cluster resolver*: E.g. for GCE, it will automatically figure out the environment, how much nodes there are, and derive the number of workers or machines, and their addresses, for the `ClusterSpec` (see below).
