@@ -86,7 +86,42 @@ A replica may span multiple worker devices (for model parallelism).
 * *Synchronous training*: All of the replicas read the same values for the current parameters, compute gradients in parallel, and then apply them together. It is compatible with in-graph replication and between-graph replication.
 
 
-## `TF_CONFIG`
+## `ClusterDef` or `ClusterSpec`
+
+This describes a *cluster*.
+This can be an instance of [`tf.train.ClusterSpec`](https://www.tensorflow.org/api_docs/python/tf/train/ClusterSpec).
+Or `tf.train.ClusterDef`.
+Or just a dict.
+
+In all cases, this represents a dict, containing:
+
+* `worker`: list of strings (`"<host>:<port>"`) of TF servers
+* All other task types (see below) are possible keys as well (`'ps'`, '`chief`', ...).
+* `local`: Not sure...
+
+The same cluster definition would be shared for all tasks.
+This is used by the TF server.
+
+
+## `ServerDef`
+
+An instance of `tf.train.ServerDef`, or just a dict.
+This is used by the TF server for initialization.
+
+This represents a dict, having these entries:
+
+* `cluster`: `ClusterSpec`, to define the *cluster* (see above)
+* `task`:
+  Dict containing:
+  * `type`: `'worker'`, `'ps'` (parameter server), `'evaluator'`, `'chief'` or `'master'`.
+    Usually it will be a worker.
+    A chief is a worker which does a bit more, like saving the checkpoint (like rank 0 in MPI).
+  * `index`: int.
+    This task index corresponds to the *rank* in [MPI terminology](https://github.com/horovod/horovod/blob/master/docs/concepts.rst).
+    Although it is counted per-type. I.e. there is both a chief with index 0 and a worker with index 0.
+  This must correspond to one entry of the `ClusterSpec`.
+
+### `TF_CONFIG`
 
 Environment variable, used by TensorFlow (always? or in what cases?) to setup distributed sessions (?).
 
@@ -99,32 +134,7 @@ os.environ['TF_CONFIG'] = json.dumps({
     'task': {'type': 'worker', 'index': 0}
 })
 ```
-
-This is a dict, having these entries:
-
-### `cluster`
-
-This is a [`tf.train.ClusterSpec`](https://www.tensorflow.org/api_docs/python/tf/train/ClusterSpec).
-
-Dict containing:
-
-* `worker`: list of strings (`"<host>:<port>"`) of TF servers
-* All other task types (see below) are possible keys as well (`'ps'`, '`chief`', ...).
-* `local`: Not sure...
-
-The `cluster` definition would be shared for all nodes.
-This is used by the TF server.
-
-### `task`
-
-Dict containing:
-
-* `type`: `'worker'`, `'ps'` (parameter server), `'evaluator'`, `'chief'` or `'master'`.
-Usually it will be a worker.
-A chief is a worker which does a bit more, like saving the checkpoint (like rank 0 in MPI).
-* `index`: int.
-This task index corresponds to the *rank* in [MPI terminology](https://github.com/horovod/horovod/blob/master/docs/concepts.rst).
-Although it is counted per-type. I.e. there is both a chief with index 0 and a worker with index 0.
+It defines the `ServerDef`.
 
 
 ## TF server
