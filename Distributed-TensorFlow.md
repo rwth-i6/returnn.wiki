@@ -76,6 +76,10 @@ Using this API, you can distribute your existing models and training code with m
 * *Replica*: One copy of the model (parameters and computation graph), running on one slice of the input data.
 Right now each replica is executed on its own worker device.
 A replica may span multiple worker devices (for model parallelism).
+* *In-graph replication*: A single client builds a single `tf.Graph` that contains one set of parameters; and multiple copies of the compute-intensive part of the model, each pinned to a different task in `"/job:worker"` (via `tf.device`).
+* *Between-graph replication*: There is a separate client for each worker task, typically in the same process as the worker task. Each client builds a similar graph containing the parameters and a single copy of the compute-intensive part of the model, pinned to the local task in `"/job:worker"`.
+* *Asynchronous training*: Each replica of the graph has an independent training loop that executes without coordination. It is compatible with both forms of replication above. This usually uses a *parameter server* but there are other options as well.
+* *Synchronous training*: All of the replicas read the same values for the current parameters, compute gradients in parallel, and then apply them together. It is compatible with in-graph replication and between-graph replication.
 
 
 ## `TF_CONFIG`
@@ -153,3 +157,13 @@ Usually a single `tf.Session` (client) will connect to one server, although it i
 Not sure...
 (Used by `MultiDeviceIterator`.)
 ([StackOverflow question: `remote_call` vs `tf.device`](https://stackoverflow.com/questions/61988958/tf-python-remote-call-vs-tf-device-when-do-you-need-remote-call))
+
+
+## `tf.distribute.Strategy`
+
+Higher-level API...
+
+
+## Other relevant functions
+
+* `tf.train.replica_device_setter`
