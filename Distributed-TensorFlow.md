@@ -182,7 +182,9 @@ server = tf.train.Server(cluster_spec, job_name="worker", task_index=0)
 
 # If in-graph replication, and not the chief, now just do:
 server.join()
-# Otherwise, for between-graph replication, or in-graph replication and we are the chief:
+
+# Otherwise, for between-graph replication,
+# or in-graph replication and we are the chief:
 
 # Build task-specific computation graph here... (between-graph replication)
 # Build whole computation graph ... (in-graph replication)
@@ -190,11 +192,13 @@ server.join()
 # Now start the client.
 with tf.compat.v1.Session(server.target) as session:
   while True:  # training loop
-    # Perform task-specific computation. This might include synchronization. Or uses the parameter server.
+    # Perform task-specific computation.
+    # This might include synchronization. Or uses the parameter server.
     session.run(...)
 
   # If we are the chief, save checkpoint.
 ```
+
 
 ## `shared_name` argument for TF ops
 
