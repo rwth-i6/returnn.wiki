@@ -1,4 +1,5 @@
 Distributed TensorFlow is the official way how multiple machines can remotely communicate with each other, and how multiple devices (GPUs) can be used.
+(We cover mostly only data parallelism here, not model parallelism.)
 
 Related is [multi GPU training in RETURNN via Horovod](https://returnn.readthedocs.io/en/latest/advanced/multi_gpu.html), but Horovod is an orthogonal implementation to what TF itself provides.
 Related are also the [Tensorpack](https://tensorpack.readthedocs.io/) [TF ZMQ ops](https://github.com/tensorpack/zmq_ops), which also provide a way for remote communication (via [ZeroMQ](https://zeromq.org/)).
@@ -51,6 +52,14 @@ See also the [glossary of `tf.distribute`](https://www.tensorflow.org/api_docs/p
 And the [distributed TensorFlow deploy example](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md), which also covers the terminology and an overview.
 
 * *Device*: A (single, specific) GPU (or also TPU).
+* *Data parallelism*: Computation is parallelized over the data.
+This is more common, and relatively easy, as there is huge amount of data.
+This is mostly what we talk about here.
+* *Model parallelism*: Computation is parallelized over the model.
+This only makes sense if the model is very big
+(maybe so big that it would not be possible otherwise, because it does not fit into the memory of a single device).
+We don't really cover that here.
+This can be orthogonal to *data parallelism*.
 * *Task*: Basically this is equivalent to one instance of the program, i.e. one process.
 Or more specifically one instance of a TF server (i.e. `tf.distribute.Server`).
 This is in the context of `ClusterSpec` and when running a TF server.
