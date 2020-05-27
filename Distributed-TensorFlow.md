@@ -223,6 +223,21 @@ Not sure...
 Higher-level API ([API doc](https://www.tensorflow.org/api_docs/python/tf/distribute/Strategy)).
 This encapsulates the distributed strategy (see terminology above) (for data parallelism) and all its aspects (input pipeline, distributed computing, synchronization, ...).
 
+It is not required to use this high-level API to use any of these aspects.
+It is supposed to make the usage very simple, and keep the modifications on existing code very minimal.
+
+In RETURNN, we likely would **not** use the input pipeline provided by the `Strategy` API and have some own (more flexible) solution for that.
+Our own processing would by default not use sharding (because that is inefficient in general; requires extra work to make efficient).
+We rather would have a single dedicated worker for the dataset, and its output would get distributed to the other train workers.
+There is no TF `Strategy` implementation which covers this case.
+(RETURNN would not be restricted to this though; it would also support the TF dataset pipeline with sharding.)
+
+In RETURNN, we would want to have asynchronous training not in the TF definition/way:
+In the default case, we would not have parameter servers.
+We synchronize every N steps and train completely independent in between.
+There is no TF `Strategy` implementation which covers this case.
+(RETURNN would not be restricted to this though; it would also support the common TF strategies, e.g. with parameter servers.)
+
 
 ## Other relevant functions
 
