@@ -12,7 +12,7 @@ This wiki page here is fully about the TF builtin features. This is less about R
 ## Resources
 
 * [RETURNN: New dataset pipeline: draft](https://github.com/rwth-i6/returnn/issues/292) (mostly about the dataset logic, but is related to distributed training, and also partly covers that)
-* [TensorFlow paper 2015: Large-Scale Machine Learning on Heterogeneous Distributed Systems](http://download.tensorflow.org/paper/whitepaper2015.pdf) (mostly covers already all the aspects here, not much has changed)
+* [TensorFlow paper 2015: Large-Scale Machine Learning on Heterogeneous Distributed Systems](http://download.tensorflow.org/paper/whitepaper2015.pdf) (mostly covers already all the aspects here, not much has changed, except some new higher-level APIs such as `tf.distribute.Strategy`)
 * [TensorFlow API docs: `tf.distribute`](https://www.tensorflow.org/api_docs/python/tf/distribute)
 * [TensorFlow guide: Distributed training](https://www.tensorflow.org/guide/distributed_training)
 * [TensorFlow examples: deploy: distributed TensorFlow](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md)
