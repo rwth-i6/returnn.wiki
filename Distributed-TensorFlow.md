@@ -87,8 +87,13 @@ A replica may span multiple worker devices (for model parallelism).
 * *Between-graph replication*: There is a separate client for each worker task, typically in the same process as the worker task. Each client builds a similar graph containing the parameters and a single copy of the compute-intensive part of the model, pinned to the local task in `"/job:worker"`.
 * *Asynchronous training*: Each replica of the graph has an independent training loop that executes without coordination. It is compatible with both forms of replication above. This usually uses a *parameter server* but there are other options as well.
 * *Synchronous training*: All of the replicas read the same values for the current parameters, compute gradients in parallel, and then apply them together. It is compatible with in-graph replication and between-graph replication.
+This would usually use some *all-reduce* algorithm, and use *mirrored variables*.
 * *Mirrored variables*: A copy of the variable lives on every device (or replica)
 (kind of the opposite of a parameter server, although both concepts still could be used together).
+This would usually use some *all-reduce* algorithm to keep the variables synchronized,
+e.g. by calculating the average gradient across all workers, and applying always the same update everywhere.
+* *All-reduce*: From every device, to every device. Reduce mean, sum, max, or so.
+E.g. to calculate accumulated gradient for *synchronous training*.
 
 
 ## `ClusterDef` or `ClusterSpec`
