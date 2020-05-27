@@ -99,10 +99,13 @@ This can be also mixed with *in-graph replication*, e.g. covering multiple (mach
 * *Asynchronous training*: Each replica of the graph has an independent training loop that executes without coordination. It is compatible with both forms of replication above. This usually uses a *parameter server* but there are other options as well.
 * *Synchronous training*: All of the replicas read the same values for the current parameters, compute gradients in parallel, and then apply them together. It is compatible with in-graph replication and between-graph replication.
 This would usually use some *all-reduce* algorithm, and use *mirrored variables*.
-* *Mirrored variables*: A copy of the variable lives on every device (or replica)
+* *Mirrored variables* (or in general *mirrored values*):
+A copy of the variable lives on every device (or replica) but it is the same everywhere
 (kind of the opposite of a parameter server, although both concepts still could be used together).
 This would usually use some *all-reduce* algorithm to keep the variables synchronized,
 e.g. by calculating the average gradient across all workers, and applying always the same update everywhere.
+The opposite of *mirrored values* are *per-replica values*, which are different per replica.
+* *Per-replica values*: These are values which are different per replica, such as inputs and activations.
 * *All-reduce*: From every device, to every device. Reduce mean, sum, max, or so.
 E.g. to calculate accumulated gradient for *synchronous training*.
 
