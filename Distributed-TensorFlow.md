@@ -74,7 +74,10 @@ A client also constructs the computation graph.
 * *Cluster*: A collection of *tasks*, i.e. collection of machines (more specifically running TF servers, reachable under `"<host>:<port>"`, that participate in the distributed execution of a TensorFlow graph.
 This is described via `ClusterSpec` (see below).
 * *Cluster resolver*: E.g. for GCE, it will automatically figure out the environment, how much nodes there are, and derive the number of workers or machines, and their addresses, for the `ClusterSpec` (see below).
-* *Distributed strategy*: An instance or subclass / implementation of `tf.distribute.Strategy`.
+* *Distributed strategy*: In general terms, this covers all the aspects of data-parallelism,
+like in-graph replication, between-graph replication, asynchronous training and synchronous training, for all kinds of machine and device setups, and it also covers the data input pipeline.
+More specifically, TF provides an official API including several implementations for this:
+This is an instance or subclass / implementation of `tf.distribute.Strategy`.
 This is the TensorFlow API to distribute training across multiple GPUs, multiple machines or TPUs.
 Using this API, you can distribute your existing models and training code with minimal code changes.
 * *Replica*: One copy of the model (parameters and computation graph), running on one slice of the input data.
@@ -217,7 +220,8 @@ Not sure...
 
 ## `tf.distribute.Strategy`
 
-Higher-level API...
+Higher-level API ([API doc](https://www.tensorflow.org/api_docs/python/tf/distribute/Strategy)).
+This encapsulates the distributed strategy (see terminology above) (for data parallelism) and all its aspects (input pipeline, distributed computing, synchronization, ...).
 
 
 ## Other relevant functions
