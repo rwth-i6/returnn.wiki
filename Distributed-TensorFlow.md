@@ -87,6 +87,8 @@ A replica may span multiple worker devices (for model parallelism).
 * *Between-graph replication*: There is a separate client for each worker task, typically in the same process as the worker task. Each client builds a similar graph containing the parameters and a single copy of the compute-intensive part of the model, pinned to the local task in `"/job:worker"`.
 * *Asynchronous training*: Each replica of the graph has an independent training loop that executes without coordination. It is compatible with both forms of replication above. This usually uses a *parameter server* but there are other options as well.
 * *Synchronous training*: All of the replicas read the same values for the current parameters, compute gradients in parallel, and then apply them together. It is compatible with in-graph replication and between-graph replication.
+* *Mirrored variables*: A copy of the variable lives on every device (or replica)
+(kind of the opposite of a parameter server, although both concepts still could be used together).
 
 
 ## `ClusterDef` or `ClusterSpec`
@@ -221,7 +223,7 @@ Not sure...
 ## `tf.distribute.Strategy`
 
 Higher-level API ([API doc](https://www.tensorflow.org/api_docs/python/tf/distribute/Strategy)).
-This encapsulates the distributed strategy (see terminology above) (for data parallelism) and all its aspects (input pipeline, distributed computing, synchronization, ...).
+This encapsulates the distributed strategy (see terminology above) (for data parallelism) and all its aspects (input pipeline, distributed computing, synchronization, in-graph replication vs between-graph replication, ...).
 
 It is not required to use this high-level API to use any of these aspects.
 It is supposed to make the usage very simple, and keep the modifications on existing code very minimal.
@@ -233,10 +235,12 @@ There is no TF `Strategy` implementation which covers this case.
 (RETURNN would not be restricted to this though; it would also support the TF dataset pipeline with sharding.)
 
 In RETURNN, we would want to have asynchronous training not in the TF definition/way:
-In the default case, we would not have parameter servers.
+In the default case, we would not have parameter servers (but rather have mirrored variables).
 We synchronize every N steps and train completely independent in between.
 There is no TF `Strategy` implementation which covers this case.
 (RETURNN would not be restricted to this though; it would also support the common TF strategies, e.g. with parameter servers.)
+
+In RETURNN, in general, we would want a solution which is generic enough to allow all these possible variations.
 
 
 ## Other relevant functions
