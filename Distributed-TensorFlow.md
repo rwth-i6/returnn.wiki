@@ -94,6 +94,7 @@ Right now each replica is executed on its own worker device.
 A replica may span multiple worker devices (for model parallelism).
 * *In-graph replication*: A single client builds a single `tf.Graph` that contains one set of parameters; and multiple copies of the compute-intensive part of the model, each pinned to a different task in `"/job:worker"` (via `tf.device`).
 * *Between-graph replication*: There is a separate client for each worker task, typically in the same process as the worker task. Each client builds a similar graph containing the parameters and a single copy of the compute-intensive part of the model, pinned to the local task in `"/job:worker"`.
+This can be also mixed with *in-graph replication*, e.g. covering multiple (machine local) devices in one graph (i.e. *in-graph replication* per machine), but each machine has its own graph (i.e. *between-graph replication* across machines).
 * *Asynchronous training*: Each replica of the graph has an independent training loop that executes without coordination. It is compatible with both forms of replication above. This usually uses a *parameter server* but there are other options as well.
 * *Synchronous training*: All of the replicas read the same values for the current parameters, compute gradients in parallel, and then apply them together. It is compatible with in-graph replication and between-graph replication.
 This would usually use some *all-reduce* algorithm, and use *mirrored variables*.
