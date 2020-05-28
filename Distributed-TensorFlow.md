@@ -19,12 +19,13 @@ This wiki page here is fully about the TF builtin features. This is less about R
 * [Google Cloud doc: `TF_CONFIG` for distributed training](https://cloud.google.com/ai-platform/training/docs/distributed-training-details)
 * [Tensor2Tensor: distributed training](https://github.com/tensorflow/tensor2tensor/blob/master/docs/distributed_training.md)
 * [TensorFlow ecosystem: distributed TensorFlow](https://github.com/tensorflow/ecosystem#distributed-tensorflow)
+* [DeepMind: TF-Replicator: Distributed Machine Learning for Researchers](https://deepmind.com/blog/article/tf-replicator-distributed-machine-learning) ([paper](https://arxiv.org/pdf/1902.00465.pdf), [resulting TF RFC](https://github.com/tensorflow/community/blob/master/rfcs/20181016-replicator.md))
+* [DeepMind Sonnet: distributed training](https://github.com/deepmind/sonnet#distributed-training)
 * [`tf.distribute.Server`](https://www.tensorflow.org/api_docs/python/tf/distribute/Server)
 * [`MultiWorkerMirroredStrategy`](https://www.tensorflow.org/api_docs/python/tf/distribute/experimental/MultiWorkerMirroredStrategy#__init__)
 * [Multi-worker training with Keras](https://www.tensorflow.org/tutorials/distribute/multi_worker_with_keras)
 * `MultiDeviceIterator` (see code for insights)
 * `remote_call`
-* [DeepMind: TF-Replicator: Distributed Machine Learning for Researchers](https://deepmind.com/blog/article/tf-replicator-distributed-machine-learning) ([paper](https://arxiv.org/pdf/1902.00465.pdf), [resulting TF RFC](https://github.com/tensorflow/community/blob/master/rfcs/20181016-replicator.md))
 * [StackOverflow question: TensorFlow Master and Worker Service](https://stackoverflow.com/questions/38732502/tensorflow-master-and-worker-service)
 * [StackOverflow question: What has changed for distributed TensorFlow with TF 2?](https://stackoverflow.com/questions/62016443/what-has-changed-for-distributed-tensorflow-with-tf-2)
 
