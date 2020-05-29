@@ -227,6 +227,22 @@ with tf.compat.v1.Session(server.target) as session:
   # If we are the chief, save checkpoint.
 ```
 
+It might be useful to restrict access in a session to other servers (except needed servers).
+It might be typical for *between-graph* configuration, that the individual workers do not communicate.
+You can tell TensorFlow to ignore the absence of another worker at session-creation time, using `tf.ConfigProto`
+(via [Derek Murray (mrry)](https://stackoverflow.com/questions/43084960/tensorflow-variables-are-not-initialized-using-between-graph-replication)):
+```
+# Each worker only needs to contact the PS task(s) and the local worker task.
+config = tf.ConfigProto(device_filters=[
+    '/job:ps', '/job:worker/task:%d' % arguments.task_index])
+
+with tf.train.MonitoredTrainingSession(
+    master=server.target,
+    config=config,
+    is_chief=(arguments.task_index == 0 and (
+              arguments.job_name == 'worker'))) as sess:
+  # ...
+```
 
 ## `shared_name` argument for TF ops
 
