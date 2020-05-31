@@ -39,6 +39,8 @@ Every op is pinned to one worker/server/device (via `tf.device`), and will be ex
 * [StackOverflow question: What has changed for distributed TensorFlow with TF 2?](https://stackoverflow.com/questions/62016443/what-has-changed-for-distributed-tensorflow-with-tf-2)
 * [Example of local cluster with multiple workers/training loops sharded parameter server](https://gist.github.com/yaroslavvb/ea1b1bae0a75c4aae593df7eca72d9ca)
 * [Lingvo `trainer.py`](https://github.com/tensorflow/lingvo/blob/master/lingvo/trainer.py) (see `MaybeConfigRunDistributed`)
+* [Large Batch Optimization for Deep Learning: Training BERT in 76 minutes, 2019](https://arxiv.org/abs/1904.00962) (among many similar papers, using [Layer-wise Adaptive Moments (LAMB)](https://github.com/tensorflow/addons/blob/master/tensorflow_addons/optimizers/lamb.py) or [Layer-wise Adaptive
+Rate Scaling (LARS)](https://arxiv.org/pdf/1708.03888.pdf))
 
 
 ## Terminology
