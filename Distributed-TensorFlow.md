@@ -8,8 +8,13 @@ TensorFlow itself uses gRPC (for remote communication) and NCCL (for Nvidia dire
 
 This wiki page here is fully about the TF builtin features. This is less about RETURNN, but mostly an extension for the official TF documentation, or an overview.
 
-**Important insight**: In *between-graph replication* in distributed TensorFlow, the whole synchronization is on TF **resources** (e.g. variables, datasets, tensor-arrays, queues, ...) (via their unique name across all sessions), not on TF operations.
+**Important insight**: There are two things which can be synchronized in distributed TensorFlow:
+* TF **resources** (e.g. variables, datasets, tensor-arrays, queues, ...) (via their unique name across all sessions):
 The resource lives only in one of the session (or server?) (pinned via `tf.device`), and other sessions/servers access it via gRPC.
+In *between-graph replication*, this resource sharing can be the only type of synchronization.
+* TF **ops**: Defined by a graph, which is then executed via a session on a server, or potentially multiple servers.
+While the session connects to one single server, the server is potentially connected to other servers (in the cluster).
+Every op is pinned to one worker/server/device (via `tf.device`), and will be executed there (potentially via gRPC).
 
 
 ## Resources
@@ -32,6 +37,7 @@ The resource lives only in one of the session (or server?) (pinned via `tf.devic
 * `remote_call`
 * [StackOverflow question: TensorFlow Master and Worker Service](https://stackoverflow.com/questions/38732502/tensorflow-master-and-worker-service)
 * [StackOverflow question: What has changed for distributed TensorFlow with TF 2?](https://stackoverflow.com/questions/62016443/what-has-changed-for-distributed-tensorflow-with-tf-2)
+* [Example of local cluster with multiple workers/training loops sharded parameter server](https://gist.github.com/yaroslavvb/ea1b1bae0a75c4aae593df7eca72d9ca)
 
 
 ## Terminology
