@@ -8,7 +8,7 @@ TensorFlow itself uses gRPC (for remote communication) and NCCL (for Nvidia dire
 
 This wiki page here is fully about the TF builtin features. This is less about RETURNN, but mostly an extension for the official TF documentation, or an overview.
 
-**Important insight**: In *between-graph replication* in distributed TensorFlow, the whole synchronization is on TF **resources** (e.g. variables, datasets, queues, ...) (via their unique name across all sessions), not on TF operations.
+**Important insight**: In *between-graph replication* in distributed TensorFlow, the whole synchronization is on TF **resources** (e.g. variables, datasets, tensor-arrays, queues, ...) (via their unique name across all sessions), not on TF operations.
 The resource lives only in one of the session (or server?) (pinned via `tf.device`), and other sessions/servers access it via gRPC.
 
 
