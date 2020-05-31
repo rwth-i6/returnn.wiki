@@ -38,6 +38,7 @@ Every op is pinned to one worker/server/device (via `tf.device`), and will be ex
 * [StackOverflow question: TensorFlow Master and Worker Service](https://stackoverflow.com/questions/38732502/tensorflow-master-and-worker-service)
 * [StackOverflow question: What has changed for distributed TensorFlow with TF 2?](https://stackoverflow.com/questions/62016443/what-has-changed-for-distributed-tensorflow-with-tf-2)
 * [Example of local cluster with multiple workers/training loops sharded parameter server](https://gist.github.com/yaroslavvb/ea1b1bae0a75c4aae593df7eca72d9ca)
+* [Lingvo `trainer.py`](https://github.com/tensorflow/lingvo/blob/master/lingvo/trainer.py) (see `MaybeConfigRunDistributed`)
 
 
 ## Terminology
