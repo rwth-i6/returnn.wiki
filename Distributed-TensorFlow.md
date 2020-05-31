@@ -16,6 +16,7 @@ The resource lives only in one of the session (or server?) (pinned via `tf.devic
 
 * [RETURNN: New dataset pipeline: draft](https://github.com/rwth-i6/returnn/issues/292) (mostly about the dataset logic, but is related to distributed training, and also partly covers that)
 * [TensorFlow paper 2015: Large-Scale Machine Learning on Heterogeneous Distributed Systems](http://download.tensorflow.org/paper/whitepaper2015.pdf) (mostly covers already all the aspects here, not much has changed, except some new higher-level APIs such as `tf.distribute.Strategy`)
+* [TensorFlow paper: Dynamic Control Flow in Large-Scale Machine Learning, 2018](https://dl.acm.org/doi/pdf/10.1145/3190508.3190551) (switch/merge, enter/exit/next, distributed execution)
 * [TensorFlow API docs: `tf.distribute`](https://www.tensorflow.org/api_docs/python/tf/distribute)
 * [TensorFlow guide: Distributed training](https://www.tensorflow.org/guide/distributed_training)
 * [TensorFlow examples: deploy: distributed TensorFlow](https://github.com/tensorflow/examples/blob/master/community/en/docs/deploy/distributed.md)
