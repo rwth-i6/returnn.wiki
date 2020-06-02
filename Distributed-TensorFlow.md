@@ -7,6 +7,7 @@ TensorFlow itself uses gRPC (for remote communication) and NCCL (for Nvidia dire
 ([What operators are there for remote communication?](https://stackoverflow.com/questions/61993679/what-operators-are-there-for-remote-communication))
 
 This wiki page here is fully about the TF builtin features. This is less about RETURNN, but mostly an extension for the official TF documentation, or an overview.
+(The support of distributed TensorFlow in RETURNN is discussed in [issue #296](https://github.com/rwth-i6/returnn/issues/296).)
 
 **Important insight**: There are two things which can be synchronized in distributed TensorFlow:
 * TF **resources** (e.g. variables, datasets, tensor-arrays, queues, ...) (via their unique name across all sessions):
