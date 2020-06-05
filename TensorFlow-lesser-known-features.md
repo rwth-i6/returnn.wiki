@@ -32,5 +32,5 @@ Also note that it is actually quite simple to write native simple ops to return 
 * `BoostedTrees`
 * [`ConditionalAccumulator`](https://www.tensorflow.org/api_docs/python/tf/compat/v1/ConditionalAccumulator).
   accumulate / aggregate gradients
-* `TemporaryVariable`. variable which only lives within a single step.
+* [`TemporaryVariable`](https://www.tensorflow.org/api_docs/python/tf/raw_ops/TemporaryVariable). variable which only lives within a single step.
 * `Barrier` / `Mutex`
