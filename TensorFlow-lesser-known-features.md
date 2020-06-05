@@ -20,7 +20,7 @@ To find them, it is interesting to just browse through [`tf.raw_ops`](https://ww
 
 # Resources
 
-* [`DenseHashTable`](https://www.tensorflow.org/api_docs/python/tf/lookup/experimental/DenseHashTable) (and other (hash) tables)
+* [`DenseHashTable`](https://www.tensorflow.org/api_docs/python/tf/lookup/experimental/DenseHashTable) and other (hash) tables, `LookupTable`, ...
 * `TensorList`. list of tensors.
 * `Stack`. stack of tensors.
 * `TensorArray` (probably more well known). array of tensors.
