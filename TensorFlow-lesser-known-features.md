@@ -34,3 +34,8 @@ Also note that it is actually quite simple to write native simple ops to return 
   accumulate / aggregate gradients
 * [`TemporaryVariable`](https://www.tensorflow.org/api_docs/python/tf/raw_ops/TemporaryVariable). variable which only lives within a single step.
 * `Barrier` / `Mutex`
+* [`Optional`](https://www.tensorflow.org/api_docs/python/tf/data/experimental/Optional).
+  Wraps a value (tensor) that may/may not be present at runtime.
+  Wrapped in a [`tf.variant` tensor](https://www.tensorflow.org/api_docs/python/tf/dtypes/DType).
+* [`RaggedTensor`](https://www.tensorflow.org/api_docs/python/tf/RaggedTensor).
+  Tensor with one or more ragged dimensions, which are dimensions whose slices may have different lengths.
