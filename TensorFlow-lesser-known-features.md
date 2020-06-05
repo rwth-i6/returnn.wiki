@@ -24,6 +24,7 @@ To find them, it is interesting to just browse through [`tf.raw_ops`](https://ww
 * `TensorList`. list of tensors.
 * `Stack`. stack of tensors.
 * `TensorArray` (probably more well known). array of tensors.
+* `BoostedTrees`
 * [`ConditionalAccumulator`](https://www.tensorflow.org/api_docs/python/tf/compat/v1/ConditionalAccumulator).
   accumulate / aggregate gradients
 * `TemporaryVariable`. variable which only lives within a single step.
