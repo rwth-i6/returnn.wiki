@@ -2,6 +2,8 @@ I sometimes stumble upon features in TensorFlow which look potentially powerful 
 This wiki page is supposed to be a collection of such features.
 (Once some of them becomes more central to RETURNN, we might want to have a separate wiki page for it.
 E.g. [[Distributed TensorFlow]].
+To find them, it is interesting to just browse through [`tf.raw_ops`](https://www.tensorflow.org/api_docs/python/tf/raw_ops).
+
 
 # Operations / functions
 
@@ -11,6 +13,7 @@ E.g. [[Distributed TensorFlow]].
   and [`tf.case`](https://www.tensorflow.org/api_docs/python/tf/case)
 * [`tf.strings.to_hash_bucket`](https://www.tensorflow.org/api_docs/python/tf/strings/to_hash_bucket)
 * [`tf.strings.ngrams`](https://www.tensorflow.org/api_docs/python/tf/strings/ngrams)
+
 
 # Resources
 
