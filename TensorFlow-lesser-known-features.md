@@ -7,6 +7,8 @@ E.g. [[Distributed TensorFlow]].
 
 * [`tf.math.divide_no_nan`/`tf.div_no_nan`](https://www.tensorflow.org/api_docs/python/tf/math/divide_no_nan)
 * [`tf.math.reduce_euclidean_norm`](https://www.tensorflow.org/api_docs/python/tf/math/reduce_euclidean_norm)
+* [`tf.switch_case`](https://www.tensorflow.org/api_docs/python/tf/switch_case)
+  and [`tf.case`](https://www.tensorflow.org/api_docs/python/tf/case)
 
 # Resources
 
