@@ -9,6 +9,8 @@ E.g. [[Distributed TensorFlow]].
 * [`tf.math.reduce_euclidean_norm`](https://www.tensorflow.org/api_docs/python/tf/math/reduce_euclidean_norm)
 * [`tf.switch_case`](https://www.tensorflow.org/api_docs/python/tf/switch_case)
   and [`tf.case`](https://www.tensorflow.org/api_docs/python/tf/case)
+* [`tf.strings.to_hash_bucket`](https://www.tensorflow.org/api_docs/python/tf/strings/to_hash_bucket)
+* [`tf.strings.ngrams`](https://www.tensorflow.org/api_docs/python/tf/strings/ngrams)
 
 # Resources
 
