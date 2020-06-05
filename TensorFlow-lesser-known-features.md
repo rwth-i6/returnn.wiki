@@ -25,6 +25,7 @@ Also note that it is actually quite simple to write native simple ops to return 
 # Resources
 
 * [`DenseHashTable`](https://www.tensorflow.org/api_docs/python/tf/lookup/experimental/DenseHashTable) and other (hash) tables, `LookupTable`, ...
+* `MapStagingArea`
 * `TensorList`. list of tensors.
 * `Stack`. stack of tensors.
 * `TensorArray` (probably more well known). array of tensors.
