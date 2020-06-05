@@ -1,0 +1,13 @@
+I sometimes stumble upon features in TensorFlow which look potentially powerful or interesting, which I did not know about before.
+This wiki page is supposed to be a collection of such features.
+(Once some of them becomes more central to RETURNN, we might want to have a separate wiki page for it.
+E.g. [[Distributed TensorFlow]].
+
+# Operations / functions
+
+* [`tf.math.divide_no_nan`/`tf.div_no_nan`](https://www.tensorflow.org/api_docs/python/tf/math/divide_no_nan)
+* [`tf.math.reduce_euclidean_norm`](https://www.tensorflow.org/api_docs/python/tf/math/reduce_euclidean_norm)
+
+# Resources
+
+* [`DenseHashTable`](https://www.tensorflow.org/api_docs/python/tf/lookup/experimental/DenseHashTable)
