@@ -11,7 +11,12 @@ Also note that it is actually quite simple to write native simple ops to return 
 
 * [`tf.math.divide_no_nan`/`tf.div_no_nan`](https://www.tensorflow.org/api_docs/python/tf/math/divide_no_nan).
   Computes x/y and return 0 if y==0 (no nan).
-* [`tf.math.reduce_euclidean_norm`](https://www.tensorflow.org/api_docs/python/tf/math/reduce_euclidean_norm)
+* [`tf.math.xdivy`](https://www.tensorflow.org/api_docs/python/tf/math/xdivy).
+  Computes x/y and return 0 if x==0.
+* [`tf.math.reciprocal_no_nan`](https://www.tensorflow.org/api_docs/python/tf/math/reciprocal_no_nan).
+  Computes 1/x and return 0 if x==0 (no nan).
+* [`tf.math.reduce_euclidean_norm`](https://www.tensorflow.org/api_docs/python/tf/math/reduce_euclidean_norm).
+  Also `reduce_variance`, `reduce_std`, `cumulative_logsumexp`.
 * [`tf.switch_case`](https://www.tensorflow.org/api_docs/python/tf/switch_case)
   and [`tf.case`](https://www.tensorflow.org/api_docs/python/tf/case)
 * [`tf.strings.to_hash_bucket`](https://www.tensorflow.org/api_docs/python/tf/strings/to_hash_bucket)
@@ -20,6 +25,8 @@ Also note that it is actually quite simple to write native simple ops to return 
   Keep tensor alive in the session, and access it in future calls via [`get_session_tensor`](https://www.tensorflow.org/api_docs/python/tf/compat/v1/get_session_tensor), or use it for `feed_dict`.
 * [`tf.searchsorted`](https://www.tensorflow.org/api_docs/python/tf/searchsorted), also `lower_bound` or [`LowerBound`](https://www.tensorflow.org/api_docs/python/tf/raw_ops/LowerBound)
 * [`tf.timestamp`](https://www.tensorflow.org/api_docs/python/tf/timestamp). Provides the time since epoch in seconds.
+* [`tf.raw_ops.NonDeterministicInts` / `non_deterministic_ints`](https://www.tensorflow.org/api_docs/python/tf/raw_ops/NonDeterministicInts).
+  Uses OS-provided source of non-determinism (e.g. an RNG) to return random int.
 
 
 # Resources
