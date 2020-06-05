@@ -4,6 +4,8 @@ This wiki page is supposed to be a collection of such features.
 E.g. [[Distributed TensorFlow]].
 To find them, it is interesting to just browse through [`tf.raw_ops`](https://www.tensorflow.org/api_docs/python/tf/raw_ops).
 
+Also note that it is actually quite simple to write native simple ops to return custom information (e.g. [like the OS pid](https://github.com/albertz/playground/blob/9c41948521791748a7c52c8a6d08d04842fb3d79/tf-distributed.py#L133)).
+
 
 # Operations / functions
 
@@ -16,6 +18,8 @@ To find them, it is interesting to just browse through [`tf.raw_ops`](https://ww
 * [`tf.strings.ngrams`](https://www.tensorflow.org/api_docs/python/tf/strings/ngrams)
 * [`tf.compat.v1.get_session_handle`](https://www.tensorflow.org/api_docs/python/tf/compat/v1/get_session_handle).
   keep tensor alive in the session, and access it in future calls via [`get_session_tensor`](https://www.tensorflow.org/api_docs/python/tf/compat/v1/get_session_tensor), or use it for `feed_dict`
+* [`tf.searchsorted`](https://www.tensorflow.org/api_docs/python/tf/searchsorted), also `lower_bound` or [`LowerBound`](https://www.tensorflow.org/api_docs/python/tf/raw_ops/LowerBound)
+* [`tf.timestamp`](https://www.tensorflow.org/api_docs/python/tf/timestamp). Provides the time since epoch in seconds.
 
 
 # Resources
