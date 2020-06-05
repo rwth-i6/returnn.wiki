@@ -17,22 +17,23 @@ Also note that it is actually quite simple to write native simple ops to return 
 * [`tf.strings.to_hash_bucket`](https://www.tensorflow.org/api_docs/python/tf/strings/to_hash_bucket)
 * [`tf.strings.ngrams`](https://www.tensorflow.org/api_docs/python/tf/strings/ngrams)
 * [`tf.compat.v1.get_session_handle`](https://www.tensorflow.org/api_docs/python/tf/compat/v1/get_session_handle).
-  keep tensor alive in the session, and access it in future calls via [`get_session_tensor`](https://www.tensorflow.org/api_docs/python/tf/compat/v1/get_session_tensor), or use it for `feed_dict`
+  Keep tensor alive in the session, and access it in future calls via [`get_session_tensor`](https://www.tensorflow.org/api_docs/python/tf/compat/v1/get_session_tensor), or use it for `feed_dict`.
 * [`tf.searchsorted`](https://www.tensorflow.org/api_docs/python/tf/searchsorted), also `lower_bound` or [`LowerBound`](https://www.tensorflow.org/api_docs/python/tf/raw_ops/LowerBound)
 * [`tf.timestamp`](https://www.tensorflow.org/api_docs/python/tf/timestamp). Provides the time since epoch in seconds.
 
 
 # Resources
 
-* [`DenseHashTable`](https://www.tensorflow.org/api_docs/python/tf/lookup/experimental/DenseHashTable) and other (hash) tables, `LookupTable`, ...
+* [`DenseHashTable`](https://www.tensorflow.org/api_docs/python/tf/lookup/experimental/DenseHashTable) and other (hash) tables, `LookupTable`, [`MutableHashTable`](https://www.tensorflow.org/api_docs/python/tf/raw_ops/MutableHashTable), ...
 * `MapStagingArea`
-* `TensorList`. list of tensors.
-* `Stack`. stack of tensors.
-* `TensorArray` (probably more well known). array of tensors.
+* `TensorList`. List of tensors.
+* `Stack`. Stack of tensors.
+* `TensorArray` (probably more well known). Array of tensors.
 * `BoostedTrees`
 * [`ConditionalAccumulator`](https://www.tensorflow.org/api_docs/python/tf/compat/v1/ConditionalAccumulator).
-  accumulate / aggregate gradients
-* [`TemporaryVariable`](https://www.tensorflow.org/api_docs/python/tf/raw_ops/TemporaryVariable). variable which only lives within a single step.
+  Accumulate / aggregate gradients.
+* [`TemporaryVariable`](https://www.tensorflow.org/api_docs/python/tf/raw_ops/TemporaryVariable).
+  Variable which only lives within a single step.
 * `Barrier` / `Mutex`
 * [`Optional`](https://www.tensorflow.org/api_docs/python/tf/data/experimental/Optional).
   Wraps a value (tensor) that may/may not be present at runtime.
