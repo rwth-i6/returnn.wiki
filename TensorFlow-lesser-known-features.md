@@ -27,3 +27,4 @@ To find them, it is interesting to just browse through [`tf.raw_ops`](https://ww
 * [`ConditionalAccumulator`](https://www.tensorflow.org/api_docs/python/tf/compat/v1/ConditionalAccumulator).
   accumulate / aggregate gradients
 * `TemporaryVariable`. variable which only lives within a single step.
+* `Barrier` / `Mutex`
