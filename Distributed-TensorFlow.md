@@ -18,6 +18,19 @@ While the session connects to one single server, the server is potentially conne
 Every op is pinned to one worker/server/device (via `tf.device`), and will be executed there (potentially via gRPC).
 
 
+Distributed TensorFlow covers multiple levels of functionality:
+
+* Low level:
+  TF server and client (TF session) connecting to the server via gRPC.
+  `ClusterSpec` describes the collection of all servers.
+* High level via strategies (`tf.distribute.Strategy`).
+  This can be used by the Keras API, by the Estimator API,
+  and by a custom training loop.
+* Concepts and terminology.
+
+It is totally ok to only use the low level functionality (TF servers with gRPC) but not the `Strategy` concept.
+
+
 ## Resources
 
 * [RETURNN: New dataset pipeline: draft](https://github.com/rwth-i6/returnn/issues/292) (mostly about the dataset logic, but is related to distributed training, and also partly covers that)
