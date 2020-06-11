@@ -6,6 +6,8 @@ Related are also the [Tensorpack](https://tensorpack.readthedocs.io/) [TF ZMQ op
 TensorFlow itself uses gRPC (for remote communication) and NCCL (for Nvidia direct GPU transfers).
 ([What operators are there for remote communication?](https://stackoverflow.com/questions/61993679/what-operators-are-there-for-remote-communication))
 
+An overview of all possible variations of distributed training (for different hardware, cluster environment, software (Horovod, distributed TF), strategies) is collected under [[distributed training experience]].
+
 This wiki page here is fully about the TF builtin features. This is less about RETURNN, but mostly an extension for the official TF documentation, or an overview.
 (The support of distributed TensorFlow in RETURNN is discussed in [issue #296](https://github.com/rwth-i6/returnn/issues/296).)
 
