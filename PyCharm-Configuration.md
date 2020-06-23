@@ -6,11 +6,11 @@ This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
  - **Tabs and Indents**
    - **Tabsize**: **2**
    - **Indent**: **2**
+   - **Continuation Indent**: **4**
 
 **Editor->Inspections**
   - change **Profile** to **Project Default**
   - **Python->PEP8 coding style violation**
-    - change **Severity** from **weak warning** to **warning**
     - Ignore Errors: **E111** and **E114**
 
 **Project: returnn->Project Structure**
@@ -19,4 +19,4 @@ This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
     - **docs/api**
     - **docs/returnn**
 
- 
+As "Weak Warnings" might be difficult to see in the default style settings, the style can be changed under **Editor->Color Scheme->General** within the category: **Errors and Warnings**.
