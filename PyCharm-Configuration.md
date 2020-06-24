@@ -11,7 +11,7 @@ This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
 **Editor->Inspections**
   - change **Profile** to **Project Default**
   - **Python->PEP8 coding style violation**
-    - Ignore Errors: **E111** and **E114**
+    - Ignore Errors: **E111** and **E114** (4 spaces for code/comment?)
 
 **Project: returnn->Project Structure**
   - exclude:
