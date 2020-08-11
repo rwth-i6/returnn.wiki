@@ -7,6 +7,8 @@ This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
    - **Tabsize**: **2**
    - **Indent**: **2**
    - **Continuation Indent**: **4**
+ - **Wrapping and Braces**
+   - Disable all **Align when multiline** options (3 in total)
 
 **Editor->Inspections**
   - change **Profile** to **Project Default**
