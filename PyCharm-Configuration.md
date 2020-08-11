@@ -14,6 +14,8 @@ This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
   - change **Profile** to **Project Default**
   - **Python->PEP8 coding style violation**
     - Ignore Errors: **E111** and **E114** (4 spaces for code/comment?)
+  - **Python->Missing or empty docstring**
+    - Enable weak warning or warning
 
 **Project: returnn->Project Structure**
   - exclude:
