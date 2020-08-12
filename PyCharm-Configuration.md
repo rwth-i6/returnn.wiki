@@ -21,7 +21,7 @@ This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
   - Commit message inspections:
     - enable all options
     - **Limit body line** -> right margin should be **72**
-    - **Limit subject line** -> right margin should be **50** 
+    - **Limit subject line** -> right margin should be **72** 
 
 
 
