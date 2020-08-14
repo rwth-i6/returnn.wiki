@@ -1,5 +1,7 @@
 When working on code extension or fixes for RETURNN, there are some useful hints to follow:
 
+Most importantly, follow our [contribution guidelines](https://github.com/rwth-i6/returnn/blob/master/CONTRIBUTING.md).
+
 **Proper PyCharm configuration**
 
 RETURNN includes an automatic test case to check for PEP8 code formatting, and setting up PyCharm correctly simplifies the submission process a lot. Also, there are some additional style rules to follow for which PyCharm can be configured. For the details, please have a look at the [PyCharm Configuration](https://github.com/rwth-i6/returnn/wiki/PyCharm-Configuration)
