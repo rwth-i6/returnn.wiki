@@ -50,3 +50,4 @@ This is not technical here. For technical questions like how to actually collect
 - Is there some reference code which works?
   Import the model parameters to your implementation, and verify that you get exactly the same outputs.
   Maybe just have some bug in your implementation. You will easily find that this way.
+  Or at least carefully study the other code, and look for subtle details, or maybe default values of hyper parameters, etc.
