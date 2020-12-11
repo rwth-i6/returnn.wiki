@@ -1,6 +1,6 @@
 Related also: [Debugging (e.g. for inf/nan, or bad/wrong behavior, etc)](https://returnn.readthedocs.io/en/latest/advanced/debugging.html)
 
-E.g. you are trying out a new neural network model, or part, like e.g. layer-normalization, residual connections, new attention variant, new architecture, new regularization, new training or optimization, etc. But it doesn't quite work. Although maybe other people have report that it should work well. Or it's a new idea and you don't know. Or even if it works well, maybe you want to better understand how it works, why it works well.
+E.g. you are trying out a new neural network model, or part, like e.g. layer-normalization, residual connections, new attention variant, new architecture, new regularization, new training or optimization, etc. But it doesn't quite work. Although maybe other people have reported that it should work well. Or it's a new idea and you don't know. Or even if it works well, maybe you want to better understand how it works, why it works well.
 
 How do you analyse your neural network? The behavior at inference? The training convergence behavior?
 
