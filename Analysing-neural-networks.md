@@ -46,3 +46,7 @@ This is not technical here. For technical questions like how to actually collect
   E.g. we always also have frame-error-rate.
   Maybe you can measure other things.
   Think about what behavior you expect from some internal aspect of your model, and measure that in some way.
+
+- Is there some reference code which works?
+  Import the model parameters to your implementation, and verify that you get exactly the same outputs.
+  Maybe just have some bug in your implementation. You will easily find that this way.
