@@ -51,3 +51,10 @@ This is not technical here. For technical questions like how to actually collect
   Import the model parameters to your implementation, and verify that you get exactly the same outputs.
   Maybe just have some bug in your implementation. You will easily find that this way.
   Or at least carefully study the other code, and look for subtle details, or maybe default values of hyper parameters, etc.
+
+- Create an artificial toy task, i.e. synthetic artificial data, where it definitely should work.
+  If it does not work, you can usually better try to understand where and why it fails.
+  Also, you can make it very easy, and then also get away with a very small network, which can be trained fast on your local computer, which helps a lot for debugging and analysing.
+
+- Get it to convergence on a very small subset of the train data (in the extreme case, a single sequence only).
+  You should be able to fast reach loss 0.0. If the model is not able to do that, sth is wrong.
