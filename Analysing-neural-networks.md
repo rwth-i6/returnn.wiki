@@ -66,3 +66,7 @@ This is not technical here. For technical questions like how to actually collect
   E.g. calculate the gradients w.r.t. the input, to see the impact of individual frames, or features.
   This is a whole research topic on its own, and you find lots of publications on this topic.
   E.g. see [Sanity Checks for Saliency Maps, 2018](https://arxiv.org/pdf/1810.03292.pdf).
+
+Other resources:
+
+- [Practical Recommendations for Gradient-Based Training of Deep Architectures, Yoshua Bengio, 2012](https://arxiv.org/pdf/1206.5533.pdf)
