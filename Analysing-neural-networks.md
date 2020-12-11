@@ -58,3 +58,7 @@ This is not technical here. For technical questions like how to actually collect
 
 - Get it to convergence on a very small subset of the train data (in the extreme case, a single sequence only).
   You should be able to fast reach loss 0.0. If the model is not able to do that, sth is wrong.
+
+- Saliency maps.
+  E.g. calculate the gradients w.r.t. the input, to see the impact of individual frames, or features.
+  This is a whole research topic on its own, and you find lots of publications on this topic.
