@@ -55,6 +55,7 @@ This is not technical here. For technical questions like how to actually collect
 - Create an artificial toy task, i.e. synthetic artificial data, where it definitely should work.
   If it does not work, you can usually better try to understand where and why it fails.
   Also, you can make it very easy, and then also get away with a very small network, which can be trained fast on your local computer, which helps a lot for debugging and analysing.
+  In principle, you should be able to construct the network (the weights) even by hand. Thinking about how the neural network could solve this often leads to a better understanding whether you maybe need some additional layer or other function inside your network.
 
 - Get it to convergence on a very small subset of the train data (in the extreme case, a single sequence only).
   You should be able to fast reach loss 0.0. If the model is not able to do that, sth is wrong.
