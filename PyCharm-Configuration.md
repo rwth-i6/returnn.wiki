@@ -17,7 +17,7 @@ This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
   - **Python->Missing or empty docstring**
     - Enable weak warning or warning
 
-**Version Control->Commit**
+**Version Control->Commit Dialog**
   - Commit message inspections:
     - enable all options
     - **Limit body line** -> right margin should be **72**
