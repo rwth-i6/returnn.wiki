@@ -27,12 +27,17 @@ A list of layers with special behavior when inside a recurrent loop vs outside r
 All other layers do not have special logic. So the implicit assumption is that the behavior is correct, i.e. when such a layer is optimized out of the loop, the behavior of the overall model/computation will not change.
 This is obvious correct for layers such as `LinearLayer` and most other layers where extra axes do not matter and the same operation would be calculated in every time frame. Basically all layers with `recurrent=False`.
 
-There are some layers which would get confused, for various reasons:
+There are some layers which would/could get confused, for various reasons:
 
 - `KenLmStateLayer`. Assumes to always be inside loop.
 
 - `DotLayer`. The `var` option needs `T?`. See [#569](https://github.com/rwth-i6/returnn/issues/569).
+  But otherwise operates fine, and it is important that this optimization is done correctly for efficiency.
 
 - All layers operating on the time-dim axis (implicitly or explicitly via some `axis=T`), e.g.:
   - `ConvLayer` (implicitly)
   - `ReduceLayer` with `axis=T`
+
+- `RecStepInfoLayer`. Kind of special case. For `:i` inside loop. Code could be added to perform `tf.range` outside loop, and thus is related to `RangeInAxisLayer`. However, not sure if this special logic is worth it.
+
+We could automatically add a `tf.while_loop` (or anonymous `RecLayer`) around layers which would behave incorrectly when optimized out of the loop. E.g. such as `KenLmStateLayer` or `RecStepInfoLayer`.
