@@ -16,3 +16,6 @@ A list of layers with special behavior when inside a recurrent loop vs outside r
 
 - `UnmaskLayer`
 
+- `WindowLayer`
+
+- `CumsumLayer`
