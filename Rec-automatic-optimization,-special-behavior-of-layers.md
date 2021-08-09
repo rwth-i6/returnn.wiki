@@ -16,6 +16,10 @@ A list of layers with special behavior when inside a recurrent loop vs outside r
 
 - `UnmaskLayer`
 
-- `WindowLayer`
+- `WindowLayer`.
+  Inside loop, keeps the previous N (`window_size - 1`) frames as hidden state such that you have `[B,window_size,...]`.
+  Assuming `window_right=0` and `window_left=window_size - 1`.
+  Outside loop, just adds the window axis (with an efficient implementation).
 
-- `CumsumLayer`
+- `CumsumLayer`.
+  For input `x`: inside loop, does `output = prev:output + x`. Outside loop, wraps `tf.cumsum`.
