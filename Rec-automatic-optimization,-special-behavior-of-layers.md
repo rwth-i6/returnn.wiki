@@ -31,3 +31,7 @@ There are some layers which would get confused, for various reasons:
 - `KenLmStateLayer`. Assumes to always be inside loop.
 
 - `DotLayer`. The `var` option needs `T?`. See [#569](https://github.com/rwth-i6/returnn/issues/569).
+
+- All layers operating on the time-dim axis (implicitly or explicitly via some `axis=T`), e.g.:
+  - `ConvLayer` (implicitly)
+  - `ReduceLayer` with `axis=T`
