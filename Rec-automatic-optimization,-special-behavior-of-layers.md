@@ -8,7 +8,8 @@ A list of layers with special behavior when inside a recurrent loop vs outside r
 
 - `SelfAttentionLayer` (deprecated)
 
-- `EditDistanceTableLayer`
+- `EditDistanceTableLayer`.
+  Outside loop case is partly not implemented, although some efficient code already exists.
 
 - `MaskedComputationLayer`
 
