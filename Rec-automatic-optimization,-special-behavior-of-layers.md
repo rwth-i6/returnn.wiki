@@ -8,8 +8,6 @@ A list of layers with special behavior when inside a recurrent loop vs outside r
 
 - `SelfAttentionLayer` (deprecated)
 
-- `KenLmStateLayer`
-
 - `EditDistanceTableLayer`
 
 - `MaskedComputationLayer`
@@ -26,3 +24,9 @@ A list of layers with special behavior when inside a recurrent loop vs outside r
 
 All other layers do not have special logic. So the implicit assumption is that the behavior is correct, i.e. when such a layer is optimized out of the loop, the behavior of the overall model/computation will not change.
 This is obvious correct for layers such as `LinearLayer` and most other layers where extra axes do not matter and the same operation would be calculated in every time frame. Basically all layers with `recurrent=False`.
+
+There are some layers which would get confused, for various reasons:
+
+- `KenLmStateLayer`. Assumes to always be inside loop.
+
+- `DotLayer`. The `var` option needs `T?`. See [#569](https://github.com/rwth-i6/returnn/issues/569).
