@@ -6,6 +6,7 @@ This is a list of layers with special behavior on dynamic spatial axes, i.e. axe
 - (`NormLayer` actually should have special behavior and ignore padded frames, but incorrectly it does not currently)
 - `MathNormLayer`. shares code with `ReduceLayer` internally.
 - `SliceNdLayer`
+- `SeqLenMaskLayer`
 
 *(This list is currently incomplete.)*
 
