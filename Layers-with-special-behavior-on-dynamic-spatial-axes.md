@@ -1,10 +1,11 @@
 This is a list of layers with special behavior on dynamic spatial axes, i.e. axes with dynamic sequence lengths because considering the padding or sequence lengths is important for correct behavior.
 
 - `SoftmaxOverSpatialLayer`, will make sure that the padded frames are masked away.
+- `BatchSoftmaxLayer`
 - `ReduceLayer`. `sum`, `max` etc will ignore the padded frames.
+- `MathNormLayer`. shares code with `ReduceLayer` internally.
 - `BatchNormLayer` (and batch norm in general on any layer)
 - (`NormLayer` actually should have special behavior and ignore padded frames, but incorrectly it does not currently)
-- `MathNormLayer`. shares code with `ReduceLayer` internally.
 - `SliceNdLayer`
 - `SeqLenMaskLayer`
 
