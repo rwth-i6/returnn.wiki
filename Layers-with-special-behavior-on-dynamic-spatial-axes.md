@@ -2,3 +2,5 @@ This is a list of layers with special behavior on dynamic spatial axes, i.e. axe
 
 - `SoftmaxOverSpatialLayer`, will make sure that the padded frames are masked away.
 - `ReduceLayer`. `sum`, `max` etc will ignore the padded frames.
+
+Somewhat related is the option `recurrent` on each layer class. `recurrent=False` implies that sequence lengths do not matter as well as the ordering of frames. But this is not exactly the same. E.g. `ConvLayer` has `recurrent=True` but `ConvLayer` does not make use of the sequence lengths.
