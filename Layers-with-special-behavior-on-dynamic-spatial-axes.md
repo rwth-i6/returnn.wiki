@@ -2,6 +2,7 @@ This is a list of layers with special behavior on dynamic spatial axes, i.e. axe
 
 - `SoftmaxOverSpatialLayer`, will make sure that the padded frames are masked away.
 - `ReduceLayer`. `sum`, `max` etc will ignore the padded frames.
+- `BatchNormLayer` (and batch norm in general on any layer)
 
 *(This list is currently incomplete.)*
 
