@@ -4,6 +4,7 @@ This is a list of layers with special behavior on dynamic spatial axes, i.e. axe
 - `ReduceLayer`. `sum`, `max` etc will ignore the padded frames.
 - `BatchNormLayer` (and batch norm in general on any layer)
 - (`NormLayer` actually should have special behavior and ignore padded frames, but incorrectly it does not currently)
+- `MathNormLayer`. shares code with `ReduceLayer` internally.
 
 *(This list is currently incomplete.)*
 
