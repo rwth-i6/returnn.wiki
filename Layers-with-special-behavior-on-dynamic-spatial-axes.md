@@ -10,6 +10,7 @@ This is a list of layers with special behavior on dynamic spatial axes, i.e. axe
 - `SeqLenMaskLayer`
 - `FlattenBatchLayer`
 - `PostfixInTimeLayer`
+- (`CumsumLayer` with `reverse=True` should ignore padded frames but currently does not ([#574](https://github.com/rwth-i6/returnn/issues/574)))
 
 *(This list is currently incomplete.)*
 
