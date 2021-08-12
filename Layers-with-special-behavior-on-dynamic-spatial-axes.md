@@ -14,7 +14,9 @@ This is a list of layers with special behavior on dynamic spatial axes, i.e. axe
 
 *(This list is currently incomplete.)*
 
-Somewhat related is the option `recurrent` on each layer class. `recurrent=False` implies that sequence lengths do not matter as well as the ordering of frames. But this is not exactly the same. E.g. `ConvLayer` has `recurrent=True` but `ConvLayer` does not make use of the sequence lengths.
+Sequence lengths also matter for the losses. For the framewise losses, it matters for the accumulation (it will ignore the padded frames), and obviously it also matters for all the sequence losses such as CTC.
+
+Somewhat related is the option `recurrent` on each layer class (or loss). `recurrent=False` implies that sequence lengths do not matter as well as the ordering of frames. But this is not exactly the same. E.g. `ConvLayer` has `recurrent=True` but `ConvLayer` does not make use of the sequence lengths.
 
 The obvious example of a layer where the dynamic spatial axes do not matter is `LinearLayer`.
 
