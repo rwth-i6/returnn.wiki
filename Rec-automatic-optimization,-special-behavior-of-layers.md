@@ -26,7 +26,7 @@ A list of layers with special behavior when inside a recurrent loop vs outside r
 
 All other layers do not have special logic. So the implicit assumption is that the behavior is correct, i.e. when such a layer is optimized out of the loop, the behavior of the overall model/computation will not change.
 This is obvious correct for layers such as `LinearLayer` and most other layers where extra axes do not matter and the same operation would be calculated in every time frame. Basically all layers with `recurrent=False`.
-(Related are [layers with special behavior on dynamic spatial axes](https://github.com/rwth-i6/returnn/wiki/Layers-with-special-behavior-on-dynamic-spatial-axes) but not quite.)
+(Related are [[layers with special behavior on dynamic spatial axes|Layers-with-special-behavior-on-dynamic-spatial-axes]] but not quite.)
 
 There are some layers which would/could get confused, for various reasons:
 
