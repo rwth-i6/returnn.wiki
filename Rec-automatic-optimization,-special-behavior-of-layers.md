@@ -36,8 +36,9 @@ There are some layers which would/could get confused, for various reasons:
   But otherwise operates fine, and it is important that this optimization is done correctly for efficiency.
 
 - All layers operating on the time-dim axis (implicitly or explicitly via some `axis=T`), e.g.:
-  - `ConvLayer` (implicitly)
+  - `ConvLayer` (implicitly). Number of dims determines whether 1D, 2D or 3D conv.
   - `ReduceLayer` with `axis=T`
+  - `RecLayer` operating on another spatial dim (e.g. inside the loop we have [B,W,D])
 
 - `RecStepInfoLayer`. Kind of special case. For `:i` inside loop. Code could be added to perform `tf.range` outside loop, and thus is related to `RangeInAxisLayer`. However, not sure if this special logic is worth it.
 
