@@ -1,4 +1,5 @@
 This is a list of layers with special behavior on dynamic spatial axes, i.e. axes with dynamic sequence lengths because considering the padding or sequence lengths is important for correct behavior.
+Or in general any layer where the output tensor (placeholder) depends on the sequence lengths.
 
 - `SoftmaxOverSpatialLayer`, will make sure that the padded frames are masked away.
 - `BatchSoftmaxLayer`
@@ -11,6 +12,10 @@ This is a list of layers with special behavior on dynamic spatial axes, i.e. axe
 - `FlattenBatchLayer`
 - `PostfixInTimeLayer`
 - (`CumsumLayer` with `reverse=True` should ignore padded frames but currently does not ([#574](https://github.com/rwth-i6/returnn/issues/574)))
+- `LossLayer` (deprecated). see below for losses
+- `RecLayer` with `direction=-1`
+- `SelfAttentionLayer` (deprecated)
+- (`LengthLayer` would return the sequence lengths)
 
 *(This list is currently incomplete.)*
 
