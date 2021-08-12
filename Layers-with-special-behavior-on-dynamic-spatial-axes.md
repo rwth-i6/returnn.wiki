@@ -17,3 +17,5 @@ This is a list of layers with special behavior on dynamic spatial axes, i.e. axe
 Somewhat related is the option `recurrent` on each layer class. `recurrent=False` implies that sequence lengths do not matter as well as the ordering of frames. But this is not exactly the same. E.g. `ConvLayer` has `recurrent=True` but `ConvLayer` does not make use of the sequence lengths.
 
 The obvious example of a layer where the dynamic spatial axes do not matter is `LinearLayer`.
+
+(Partly related is the [list of layers with special behavior for recurrent automatic optimization](https://github.com/rwth-i6/returnn/wiki/Rec-automatic-optimization,-special-behavior-of-layers).)
