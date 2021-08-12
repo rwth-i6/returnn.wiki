@@ -42,4 +42,6 @@ There are some layers which would/could get confused, for various reasons:
 
 - `RecStepInfoLayer`. Kind of special case. For `:i` inside loop. Code could be added to perform `tf.range` outside loop, and thus is related to `RangeInAxisLayer`. However, not sure if this special logic is worth it.
 
+The corresponding issue about this is [#573](https://github.com/rwth-i6/returnn/issues/573).
+
 We could automatically add a `tf.while_loop` (or anonymous `RecLayer`) around layers which would behave incorrectly when optimized out of the loop. E.g. such as `KenLmStateLayer` or `RecStepInfoLayer`.
