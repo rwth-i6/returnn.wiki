@@ -5,9 +5,19 @@ This is a list of layers which (potentially) create new (dynamic) sequence lengt
 * `WindowLayer`
 * `PoolLayer`
 * `PadLayer`
+* `ResizeLayer`
 * `PrefixInTimeLayer`
 * `PostfixInTimeLayer`
 * `SliceLayer`
 * `SliceNdLayer`
+* `MergeDimsLayer`
+* `SplitDimsLayer`
+* `UnflattenNdLayer`
+* `RepeatLayer`
+* `TimeChunkingLayer`
+* `RemoveLayer`
+* `RecLayer` with search
+* `EditDistanceTableLayer`
+* `MaskedComputationLayer`
 
 *(Related is the list of [[layers with special behavior on dynamic spatial axes]].)*
