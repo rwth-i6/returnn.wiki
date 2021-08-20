@@ -13,6 +13,11 @@ Flexibility, efficiency, simplicity.
  but clear code, which is non-ambiguous.
  Simple for both reading and writing.
 
+Flexibility and simplicity is doable together.
+But that makes efficiency difficult.
+We solve the efficiency by some automatic optimizations
+and some native code for core operations.
+
 (*Also see our [tutorial video](https://www.youtube.com/watch?v=wPKdYqSOlAY) on this topic.*)
 
 
