@@ -12,3 +12,5 @@ Flexibility, efficiency, simplicity.
  This doesn't necessarily mean the most shortest code in the config (or user script),
  but clear code, which is non-ambiguous.
  Simple for both reading and writing.
+
+(*Also see our [tutorial video](https://www.youtube.com/watch?v=wPKdYqSOlAY) on this topic.*)
