@@ -40,3 +40,4 @@ and some native code for core operations.
  which can greatly increase performance in some cases.
  The user never should need to think about this.
  This should be completely opaque to the user.
+ (*Also see [[rec automatic optimization, special behavior of layers]].*)
