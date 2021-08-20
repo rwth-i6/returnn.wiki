@@ -40,4 +40,14 @@ and some native code for core operations.
  which can greatly increase performance in some cases.
  The user never should need to think about this.
  This should be completely opaque to the user.
- (*Also see [[rec automatic optimization, special behavior of layers]].*)
+
+  (*Also see [[rec automatic optimization, special behavior of layers]].*)
+
+* The user can define the model in a unified way for both training and recognition.
+ This is done by the integrated beam search via the `ChoiceLayer`
+ (and automatic optimization makes this efficient).
+
+  (This is technically tricky for things like auto-regressive self-attention,
+ to have this flexible, generic and efficient.
+ See [the issue on generalized self-attention](https://github.com/rwth-i6/returnn/issues/391)
+ for a long discussion and a solution.)
