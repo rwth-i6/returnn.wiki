@@ -14,3 +14,24 @@ Flexibility, efficiency, simplicity.
  Simple for both reading and writing.
 
 (*Also see our [tutorial video](https://www.youtube.com/watch?v=wPKdYqSOlAY) on this topic.*)
+
+
+# Technical
+
+* [Dimension tags and `Data`](https://returnn.readthedocs.io/en/latest/getting_started/data.html)
+ are a core concept in RETURNN.
+ Orders of axes in the raw tensor should never matter.
+ All operations, layers, modules make use of `Data` and dimension tags.
+
+* The user usually does not need to think about the batch dim.
+
+* Axes can be reordered automatically to perform calculations more efficiently,
+ depending on hardware or other circumstances.
+ As per the principle above, this never should matter in any way
+ and should not make a difference in behavior
+ (only that it is faster).
+
+* The recurrent automatic optimization might optimize layers out of a recurrent loop,
+ which can greatly increase performance in some cases.
+ The user never should need to think about this.
+ This should be completely opaque to the user.
