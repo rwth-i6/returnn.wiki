@@ -36,7 +36,8 @@ In a new training (first epoch), instead of random initialization, it would load
 
 ## Config option `load`
 
-In training (`task="train"`), if no existing model is found (model specified by `model` config option), it would use `load`.
+In training (`task="train"`), if no existing model is found (model specified by `model` config option), it would use `load`
+(but for this case, you should use `import_model_train_epoch1` instead to make it more explicit).
 In non-training (`task!="train"`, e.g. search, forwarding, eval etc), it would use `load`.
 
 
