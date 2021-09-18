@@ -17,6 +17,12 @@ The parameters must match exactly.
 In a new training (first epoch), instead of random initialization, it would load the given model checkpoint.
 
 
+## Config option `load`
+
+In training (`task="train"`), if no existing model is found (model specified by `model` config option), it would use `load`.
+In non-training (`task!="train"`, e.g. search, forwarding, eval etc), it would use `load`.
+
+
 ## Layer option `custom_param_importer`
 
 
