@@ -38,7 +38,13 @@ The param init uses `get_initializer` and can in principle use any initializer (
 
 This is intended to reuse params from other layers, i.e. to share params.
 But it can be used to overwrite a custom `get_variable` function which can again do arbitrary things, like setting a custom initializers, or defining a variable as a fixed constant, or whatever.
-
+Example:
+```
+"layer": {
+  ...,
+  "reuse_params": {"map": {"W": {"custom": my_custom_variable_creater}}}
+}
+```
 
 ## Layer custom TF name scope
 
