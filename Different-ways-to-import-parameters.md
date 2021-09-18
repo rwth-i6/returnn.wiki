@@ -57,7 +57,9 @@ The param init uses `get_initializer` and can in principle use any initializer (
 
 ## `SubnetworkLayer` option `load_on_init`
 
-Note that this is used always, both training and recognition, and also when the network is reinitialized (e.g. due to pretraining). Thus this is probably only useful for recognition with the current logic.
+Note that this is used always, both training and recognition, and also when the network is reinitialized (e.g. due to pretraining).
+Thus this is probably only useful for recognition with the current logic.
+The config option `preload_from_files` is maybe a better and more flexible way.
 
 
 ## Layer option `reuse_params`
