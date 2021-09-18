@@ -6,7 +6,7 @@ A list of layers with special behavior when inside a recurrent loop vs outside r
 
 - `TwoDLSTMLayer`
 
-- `SelfAttentionLayer` (deprecated)
+- `SelfAttentionLayer` (deprecated, in favor of `CumConcatLayer`, see [#391](https://github.com/rwth-i6/returnn/issues/391))
 
 - `EditDistanceTableLayer`.
   Outside loop case is partly not implemented, although some efficient code already exists.
@@ -24,7 +24,8 @@ A list of layers with special behavior when inside a recurrent loop vs outside r
 - `CumsumLayer`.
   For input `x`: inside loop, does `output = prev:output + x`. Outside loop, wraps `tf.cumsum`.
 
-- `CumConcatLayer`
+- `CumConcatLayer`.
+  See [#391](https://github.com/rwth-i6/returnn/issues/391) for a long discussion.
 
 All other layers do not have special logic. So the implicit assumption is that the behavior is correct, i.e. when such a layer is optimized out of the loop, the behavior of the overall model/computation will not change.
 This is obvious correct for layers such as `LinearLayer` and most other layers where extra axes do not matter and the same operation would be calculated in every time frame. Basically all layers with `recurrent=False`.
