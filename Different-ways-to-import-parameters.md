@@ -15,12 +15,15 @@ This is a dict name -> opts. The name is arbitrary, but the dict will be sorted 
 
 The opts is another dict which can contain:
 
-* `init_for_train: bool`: If True, will use for train initialization (first epoch). If False, will use for recognition.
+* `init_for_train: bool = False`:
+  If True, will use for train initialization (first epoch), and ignored in recognition.
+  If False, will use for recognition, and ignored in training.
+  Default is False.
 * `filename: str`: TF checkpoint path
-* `prefix: str`: Prefix in the current model (e.g. subnetwork path like `"model1/"`, or also layers prepared like `"model1_..."` or so)
-* `ignore_missing: bool`
-* `ignore_params: list[str]`
-* `ignore_params_prefixes: list[str]`
+* `prefix: str = ""`: Prefix in the current model (e.g. subnetwork path like `"model1/"`, or also layers prepared like `"model1_..."` or so)
+* `ignore_missing: bool = False`
+* `ignore_params: list[str] = []`
+* `ignore_params_prefixes: list[str] = []`
 
 This is handled via `CustomCheckpointLoader`.
 
