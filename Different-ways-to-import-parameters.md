@@ -10,6 +10,20 @@ It should be straightforward to write some own custom logic.
 
 ## Config option `preload_from_files`
 
+This is a dict name -> opts. The name is arbitrary, but the dict will be sorted by it to define the order.
+(`for _, opts in sorted(self.preload_from_files.items()):`.)
+
+The opts is another dict which can contain:
+
+* `init_for_train: bool`: If True, will use for train initialization (first epoch). If False, will use for recognition.
+* `filename: str`: TF checkpoint path
+* `prefix: str`: Prefix in the current model (e.g. subnetwork path, or also layers prepared like `model1_` or so)
+* `ignore_missing: bool`
+* `ignore_params: list[str]`
+* `ignore_params_prefixes: list[str]`
+
+This is handled via `CustomCheckpointLoader`.
+
 
 ## Config option `import_model_train_epoch1`
 
