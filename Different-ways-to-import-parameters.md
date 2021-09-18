@@ -73,6 +73,9 @@ Example:
   "reuse_params": {"map": {"W": {"custom": my_custom_variable_creater}}}
 }
 ```
+This is handled by `ReuseParams`.
+It will call the function like `custom_func(base_layer=base_layer, reuse_layer=self.reuse_layer, name=param_name, getter=getter, full_name=name, **kwargs)` where `kwargs` are other args passed to `tf.compat.v1.variable_scope`.
+
 
 ## Layer custom TF name scope
 
