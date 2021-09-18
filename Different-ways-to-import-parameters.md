@@ -65,7 +65,7 @@ The config option `preload_from_files` is maybe a better and more flexible way.
 ## Layer option `reuse_params`
 
 This is intended to reuse params from other layers, i.e. to share params.
-But it can be used to overwrite a custom `get_variable` function which can again do arbitrary things, like setting a custom initializers, or defining a variable as a fixed constant, or whatever.
+But it can be used to overwrite a custom `get_variable` function which can again do arbitrary things, like using a custom name in any custom name scope, setting a custom initializers, or defining a variable as a fixed constant, or whatever.
 Example:
 ```
 "layer": {
