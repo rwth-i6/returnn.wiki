@@ -21,3 +21,5 @@ This is a list of layers which (potentially) create new (dynamic) sequence lengt
 * `MaskedComputationLayer`
 
 *(Related is the list of [[layers with special behavior on dynamic spatial axes]].)*
+
+Also see: [[Operations on dimension tags]]
