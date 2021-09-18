@@ -4,6 +4,8 @@ There are multiple ways how parameters can be imported from some other model or 
 ## Custom script generating new TF checkpoint
 
 This is the most flexible option.
+See the scripts [`tf_avg_checkpoints.py`](https://github.com/rwth-i6/returnn/blob/master/tools/tf_avg_checkpoints.py) or [`tf_inspect_checkpoint.py`](https://github.com/rwth-i6/returnn/blob/master/tools/tf_inspect_checkpoint.py) as examples.
+It should be straightforward to write some own custom logic.
 
 
 ## Config option `preload_from_files`
