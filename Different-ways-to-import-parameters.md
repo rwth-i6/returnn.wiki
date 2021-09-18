@@ -17,7 +17,7 @@ The opts is another dict which can contain:
 
 * `init_for_train: bool`: If True, will use for train initialization (first epoch). If False, will use for recognition.
 * `filename: str`: TF checkpoint path
-* `prefix: str`: Prefix in the current model (e.g. subnetwork path, or also layers prepared like `model1_` or so)
+* `prefix: str`: Prefix in the current model (e.g. subnetwork path like `"model1/"`, or also layers prepared like `"model1_..."` or so)
 * `ignore_missing: bool`
 * `ignore_params: list[str]`
 * `ignore_params_prefixes: list[str]`
