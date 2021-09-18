@@ -10,3 +10,8 @@ This is the most flexible option.
 
 
 ## Layer option `custom_param_importer`
+
+
+## Layer init options (`forward_weights_init` and others)
+
+This uses `get_initializer` and can in principle use any initializer, or even custom initializing code, which could import other parameters from a checkpoint or elsewhere.
