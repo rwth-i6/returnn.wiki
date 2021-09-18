@@ -25,6 +25,12 @@ In non-training (`task!="train"`, e.g. search, forwarding, eval etc), it would u
 
 ## Layer option `custom_param_importer`
 
+If set, RETURNN will use `CustomCheckpointLoader`, and that will call `LayerBase.set_param_values_by_dict`, and if `custom_param_importer` is a function, this will then call `custom_param_importer(layer=self, values_dict=values_dict, session=session)`.
+So you can define your own custom function to load the parameters in any way.
+
+Note that this functionality is also used in pretraining when the model architecture changed.
+The parameters of the previous epoch are then stored in Numpy arrays in `values_dict` and then in the next epoch it will call `LayerBase.set_param_values_by_dict`.
+
 
 ## Layer param init options (`forward_weights_init` and others)
 
