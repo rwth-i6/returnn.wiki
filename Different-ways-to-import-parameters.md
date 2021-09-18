@@ -26,3 +26,16 @@ The param init uses `get_initializer` and can in principle use any initializer (
 
 
 ## `SubnetworkLayer` option `load_on_init`
+
+
+## Layer option `reuse_params`
+
+This is intended to reuse params from other layers, i.e. to share params.
+But it can be used to overwrite a custom `get_variable` function which can again do arbitrary things, like setting a custom initializers, or defining a variable as a fixed constant, or whatever.
+
+
+## Layer custom TF name scope
+
+(This is currently not implemented but planned.)
+
+Via [returnn-common](https://github.com/rwth-i6/returnn_common/issues/25), layers can define their own custom name scope, and thus allowing to match some other model checkpoint format.
