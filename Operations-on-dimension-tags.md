@@ -4,7 +4,7 @@ Otherwise they will be automatically created for the extern data keys.
 
 Some layers will create new dimension tags in the output, such as:
 
-* `LinearLayer` and others can transform a static dim (feature dim) into another static dim (new feature dim, specified via `n_out`), usually via linear transformation
+* `LinearLayer`, `ConvLayer`, `RecLayer` and others can transform a static dim (feature dim) into another static dim (new feature dim, specified via `n_out`), usually via linear transformation
 * `ConvLayer`, `PoolLayer`, `ResizeLayer` and others can transform spatial axes (via striding, or valid padding, etc).
   See [[layers which introduce new dynamic sequence lengths]].
 
