@@ -9,6 +9,12 @@ This is the most flexible option.
 ## Config option `preload_from_files`
 
 
+## Config option `import_model_train_epoch1`
+
+The parameters must match exactly.
+In a new training (first epoch), instead of random initialization, it would load the given model checkpoint.
+
+
 ## Layer option `custom_param_importer`
 
 
