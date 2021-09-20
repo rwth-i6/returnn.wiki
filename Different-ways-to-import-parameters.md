@@ -1,11 +1,19 @@
 There are multiple ways how parameters can be imported from some other model or checkpoint.
 
+Note that you should differ between the use cases, whether this is for importing parameters for further training (e.g. like `import_model_train_epoch1`), or for loading a model with given parameters for recognition only (e.g. `load` in recognition).
+
+Also be careful that some of the approaches might hide errors (such as typos) and would just ignore some parameters instead of throwing an error.
+
 
 ## Custom script generating new TF checkpoint
 
 This is the most flexible option.
 See the scripts [`tf_avg_checkpoints.py`](https://github.com/rwth-i6/returnn/blob/master/tools/tf_avg_checkpoints.py) or [`tf_inspect_checkpoint.py`](https://github.com/rwth-i6/returnn/blob/master/tools/tf_inspect_checkpoint.py) as examples.
 It should be straightforward to write some own custom logic.
+
+This is probably also the safest option, as you should notice any errors.
+
+However, this takes maybe also the most effort, so it might be overkill, esp for simple cases.
 
 
 ## Config option `preload_from_files`
