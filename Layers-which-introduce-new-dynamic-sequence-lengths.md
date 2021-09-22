@@ -19,6 +19,7 @@ This is a list of layers which (potentially) create new (dynamic) sequence lengt
 * `RecLayer` with search
 * `EditDistanceTableLayer`
 * `MaskedComputationLayer`
+* `RangeFromLengthLayer`
 
 *(Related is the list of [[layers with special behavior on dynamic spatial axes]].)*
 
