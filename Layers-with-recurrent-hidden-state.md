@@ -1,0 +1,1 @@
+Basically all layers which define `get_rec_initial_extra_outputs`.
