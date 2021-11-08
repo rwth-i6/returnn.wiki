@@ -52,3 +52,4 @@ This comparison is specifically about their properties specifically when used as
 * All based on Python code transformations.
  In the end, one final pass will convert it into TF XLA code.
 * This is basically like graph-mode.
+* Code transformation allow for some similar optimizations and ideas as we do in RETURNN, like abstracting away the batch dimension.
