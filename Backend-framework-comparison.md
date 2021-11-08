@@ -49,5 +49,6 @@ This comparison is specifically about their properties specifically when used as
 # JAX
 
 * Recently gained lots of interest in the community.
-* All based on Python code transformations, supporting Python control flow as well.
+* All based on Python code transformations.
  In the end, one final pass will convert it into TF XLA code.
+* This is basically like graph-mode.
