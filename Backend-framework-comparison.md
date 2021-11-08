@@ -28,8 +28,13 @@ This comparison is specifically about their properties specifically when used as
 # PyTorch
 
 * Probably the most widely used framework since around ~2019?
+* Eager-mode is first class and maybe one reason people like it.
+* Has a very clean API, including also higher-level API (all in `torch.nn`, the base class `nn.Module`, and also things like LSTM and Transformer).
+ This is somewhat similar to TF Keras but arguably cleaner.
+ This is another reason why people like it.
 * It supports non-contiguous tensors. `transpose` is always just a view, i.e. a very cheap op.
 
 # JAX
 
 * Recently gained lots of interest in the community.
+
