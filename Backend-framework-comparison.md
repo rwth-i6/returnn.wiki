@@ -4,7 +4,7 @@ We do not want to compare higher-level frameworks like Keras here.
 
 Side node: The classification low-level, mid-level and high-level framework comes from our tutorial ([video](https://www.youtube.com/watch?v=wPKdYqSOlAY), [slides](https://www-i6.informatik.rwth-aachen.de/publications/download/1154/Zeyer--2020.pdf)). Maybe what we call "backend framework" here corresponds most closely to "mid-level framework". But the distinction is not always clear. Here we mean all frameworks which could potentially be used as backend for RETURNN.
 
-This comparison is specifically about their properties specifically when used as a backend framework for RETURNN, using the RETURNN principles and core features. Specifically:
+This comparison is specifically about their properties specifically when used as a backend framework for RETURNN, using the [[RETURNN principles]] and core features. Specifically:
 
 * RETURNN does a lot of extra checks and logic w.r.t. dimensions, dimension tags, sequence length, etc., all via `Data`. This is one of the main features. This probably would make it slow in eager mode, unless we optimize this away somehow (for all but the first step).
 * RETURNN performs automatic optimizations. E.g. it moves layers out of a recurrent loop when possible. This is another core feature. This however would also be slow to redo every single step. But this could be cashed somehow. However this is much more natural for graph mode.
