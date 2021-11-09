@@ -14,6 +14,7 @@ Some operations or layers operate on spatial axes, which are defined as:
        axis == self.time_dim_axis or
        self.batch_shape[axis] is None)]
 ```
+This returns basically all axes except of the feature dim axis and batch dim axis. But further, if feature dim is same as time dim, or feature dim is dynamic, it would also include that.
 
 A list of layers which make use of special axes or spatial axes:
 
