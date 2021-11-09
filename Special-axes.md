@@ -1,4 +1,4 @@
-Special axes are `time_dim_axis` and `feature_dim_axes`, which have some special meaning for some layers and operations in RETURNN.
+Special axes of [[Data]] are `time_dim_axis` and `feature_dim_axes`, which have some special meaning for some layers and operations in RETURNN.
 
 (`batch_dim_axis` as well, but it is not really ambiguous, so we don't cover that much here.)
 
