@@ -38,7 +38,8 @@ This comparison is specifically about their properties specifically when used as
 * Probably the most widely used framework since around ~2019?
 * Eager-mode is first class and maybe one reason people like it.
  It is possible to convert eager-mode code into graph-mode by JIT compiling it.
- However, this does not support Python control flow logic like `while` or `if`.
+ The tracing does not support Python control flow logic like `while` or `if`
+ but the [`torch.jit.script`](https://pytorch.org/docs/stable/jit.html#interpreting-graphs) does support that.
 * Has a very clean API, including also higher-level API (all in `torch.nn`, the base class `nn.Module`, and also things like LSTM and Transformer).
  This is somewhat similar to TF Keras but arguably cleaner.
  This is another reason why people like it.
