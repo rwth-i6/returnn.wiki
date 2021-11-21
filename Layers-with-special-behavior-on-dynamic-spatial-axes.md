@@ -5,6 +5,7 @@ Or in general any layer where the output tensor (placeholder) depends on the seq
 - `BatchSoftmaxLayer`
 - `ReduceLayer`. `sum`, `max` etc will ignore the padded frames.
 - `MathNormLayer`. shares code with `ReduceLayer` internally.
+- `DotLayer` when reducing a dynamic spatial axes
 - `BatchNormLayer` (and batch norm in general on any layer)
 - (`NormLayer` actually should have special behavior and ignore padded frames, but incorrectly it does not currently ([#575](https://github.com/rwth-i6/returnn/issues/575)))
 - `SliceNdLayer`
