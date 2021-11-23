@@ -20,6 +20,8 @@ This is a list of layers which (potentially) create new (dynamic) sequence lengt
 * `EditDistanceTableLayer`
 * `MaskedComputationLayer`
 * `RangeFromLengthLayer`
+* `RangeLayer`
+* `RangeInAxisLayer`
 
 *(Related is the list of [[layers with special behavior on dynamic spatial axes]].)*
 
