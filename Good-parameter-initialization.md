@@ -5,6 +5,10 @@
 * PyTorch: `uniform(-1/sqrt(in_features), 1/sqrt(in_features))`
 * PyTorch proposed: `kaiming_normal(mode='fan_out')`
 * Keras: `glorot_uniform`
+* Lingvo: Xavier uniform
+
+* [PyTorch #18182](https://github.com/pytorch/pytorch/issues/18182)
+* [comment](https://github.com/pytorch/pytorch/issues/18182#issuecomment-659581180)
 
 # PyTorch `nn.init` code
 
