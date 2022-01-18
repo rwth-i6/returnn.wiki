@@ -4,7 +4,7 @@
 * RETURNN TensorFlow: `GlorotUniform = VarianceScaling(scale=1.0, mode="fan_avg", distribution="uniform")`
 * PyTorch: `uniform(-1/sqrt(in_features), 1/sqrt(in_features))`
 * PyTorch proposed: `kaiming_normal(mode='fan_out')`
-
+* Keras: `glorot_uniform`
 
 # PyTorch `nn.init` code
 
