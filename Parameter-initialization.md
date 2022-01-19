@@ -25,7 +25,8 @@
 * Transformer:
   * RETURNN commonly used: `VarianceScaling(scale=0.78, mode='fan_in', distribution='uniform')`
   * T2T defaults: [initializer="uniform_unit_scaling", initializer_gain=1.0](https://github.com/tensorflow/tensor2tensor/blob/2a33b152d7835af66a6d20afe7961751047e28dd/tensor2tensor/models/transformer.py#L1786), means [`VarianceScaling(scale=1.0, mode="fan_avg", distribution="uniform")`](https://github.com/tensorflow/tensor2tensor/blob/5623deb79cfcd28f8f8c5463b58b5bd76a81fd0d/tensor2tensor/utils/optimize.py#L397)
-  * [Fairseq attention projection](https://github.com/pytorch/fairseq/blob/a59cea594491a636e53dc0ac2fa8ee950a5442ab/fairseq/modules/multihead_attention.py#L98): 
+  * [Fairseq attention projection](https://github.com/pytorch/fairseq/blob/a59cea594491a636e53dc0ac2fa8ee950a5442ab/fairseq/modules/multihead_attention.py#L98): `VarianceScaling(mode='fan_avg', distribution='uniform', scale=0.5)`
+  * ESPNet Conformer FF: `VarianceScaling(mode='fan_avg', distribution='uniform', scale=1.0)`
 
 * [PyTorch #18182](https://github.com/pytorch/pytorch/issues/18182)
 * [comment](https://github.com/pytorch/pytorch/issues/18182#issuecomment-659581180)
