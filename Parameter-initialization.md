@@ -22,8 +22,8 @@
 * Lingvo: Glorot uniform
 * PyTorch: `uniform(-1/sqrt(fan_in), 1/sqrt(fan_in))` = `VarianceScaling(scale=1. / 3, mode="fan_in", distribution="uniform")`
 * PyTorch proposed: `kaiming_normal(mode='fan_in')` = `VarianceScaling(scale=2., mode="fan_in", distribution="normal")`
-* Transformer linear layer: `VarianceScaling(scale=0.78, mode='fan_in', distribution='uniform')`
-  * T2T defaults: [initializer="uniform_unit_scaling", initializer_gain=1.0](https://github.com/tensorflow/tensor2tensor/blob/2a33b152d7835af66a6d20afe7961751047e28dd/tensor2tensor/models/transformer.py#L1786)
+* Transformer linear layer RETURNN: `VarianceScaling(scale=0.78, mode='fan_in', distribution='uniform')`
+  * T2T defaults: [initializer="uniform_unit_scaling", initializer_gain=1.0](https://github.com/tensorflow/tensor2tensor/blob/2a33b152d7835af66a6d20afe7961751047e28dd/tensor2tensor/models/transformer.py#L1786), means [`VarianceScaling(scale=initializer_gain, mode="fan_avg", distribution="uniform")`](https://github.com/tensorflow/tensor2tensor/blob/5623deb79cfcd28f8f8c5463b58b5bd76a81fd0d/tensor2tensor/utils/optimize.py#L397)
 
 * [PyTorch #18182](https://github.com/pytorch/pytorch/issues/18182)
 * [comment](https://github.com/pytorch/pytorch/issues/18182#issuecomment-659581180)
