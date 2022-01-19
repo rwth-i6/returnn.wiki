@@ -19,8 +19,8 @@
 
 * RETURNN Theano: `VarianceScaling(scale=6.0, mode="fan_avg", distribution="normal")`
 * RETURNN TensorFlow: `GlorotUniform = VarianceScaling(scale=1.0, mode="fan_avg", distribution="uniform")`
-* PyTorch: `uniform(-1/sqrt(in_features), 1/sqrt(in_features))`
-* PyTorch proposed: `kaiming_normal(mode='fan_out')`
+* PyTorch: `uniform(-1/sqrt(fan_in), 1/sqrt(fan_in))`. fan_in = weight.size(1)
+* PyTorch proposed: `kaiming_normal(mode='fan_out')`. fan_out = weight.size(0)
 * Keras: `glorot_uniform`
 * Lingvo: Xavier uniform
 
