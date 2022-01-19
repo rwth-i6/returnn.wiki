@@ -24,6 +24,7 @@
 * PyTorch proposed: `kaiming_normal(mode='fan_in')` = `VarianceScaling(scale=2., mode="fan_in", distribution="normal")`
 * Transformer:
   * RETURNN commonly used for both attention projection and FF: `VarianceScaling(scale=0.78, mode='fan_in', distribution='uniform')`
+  * RETURNN Transformer LM commonly used ([here](https://github.com/rwth-i6/returnn-experiments/blob/af48c964f9101ca1dab96f14f15787ed9bc3ad34/2019-lm-transformers/librispeech/bpe_10k/transfo_24_d00.4096_1024.sgd.lr1.8_heads.config#L112)): `VarianceScaling(mode='fan_in', distribution='uniform', scale=1.0)`
   * T2T defaults: [initializer="uniform_unit_scaling", initializer_gain=1.0](https://github.com/tensorflow/tensor2tensor/blob/2a33b152d7835af66a6d20afe7961751047e28dd/tensor2tensor/models/transformer.py#L1786), means [`VarianceScaling(scale=1.0, mode="fan_avg", distribution="uniform")`](https://github.com/tensorflow/tensor2tensor/blob/5623deb79cfcd28f8f8c5463b58b5bd76a81fd0d/tensor2tensor/utils/optimize.py#L397)
   * [Fairseq attention projection](https://github.com/pytorch/fairseq/blob/a59cea594491a636e53dc0ac2fa8ee950a5442ab/fairseq/modules/multihead_attention.py#L98): `VarianceScaling(mode='fan_avg', distribution='uniform', scale=0.5)`
   * ESPNet Conformer FF: `VarianceScaling(mode='fan_avg', distribution='uniform', scale=1.0)`
