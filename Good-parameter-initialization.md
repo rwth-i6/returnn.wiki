@@ -1,3 +1,17 @@
+# Terminology and formula
+
+* std: standard deviation
+* var: variance
+* E[X]: expected value (mean, average)
+* std = sqrt(var), var = std ** 2, var = E[(X - E[X]) ** 2] = E[X**2] - (E[X])**2
+* TF `VarianceScaling`
+  * std = sqrt(scale)
+  * normal is always truncated normal
+* Truncated normal std = std / .87962566103423978, via TF VarianceScaling, Scipy a=-2, b=2 ...
+* Uniform bound = sqrt(3) * std
+* fan_in, fan_out: input/output dimension, potentially multiplied by filter sizes (receptive field size) in case of convolution
+* fan_avg = (fan_in + fan_out) / 2
+
 # `Linear`
 
 * RETURNN Theano: `VarianceScaling(scale=6.0, mode="fan_avg", distribution="normal")`
