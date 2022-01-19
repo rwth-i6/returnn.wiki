@@ -22,6 +22,7 @@
 * Lingvo: Glorot uniform
 * PyTorch: `uniform(-1/sqrt(fan_in), 1/sqrt(fan_in))` = `VarianceScaling(scale=1. / 3, mode="fan_in", distribution="uniform")`
 * PyTorch proposed: `kaiming_normal(mode='fan_in')` = `VarianceScaling(scale=2., mode="fan_in", distribution="normal")`
+* Transformer linear layer: `VarianceScaling(scale=0.78, mode='fan_in', distribution='uniform')`
 
 * [PyTorch #18182](https://github.com/pytorch/pytorch/issues/18182)
 * [comment](https://github.com/pytorch/pytorch/issues/18182#issuecomment-659581180)
