@@ -27,6 +27,7 @@
   * T2T defaults: [initializer="uniform_unit_scaling", initializer_gain=1.0](https://github.com/tensorflow/tensor2tensor/blob/2a33b152d7835af66a6d20afe7961751047e28dd/tensor2tensor/models/transformer.py#L1786), means [`VarianceScaling(scale=1.0, mode="fan_avg", distribution="uniform")`](https://github.com/tensorflow/tensor2tensor/blob/5623deb79cfcd28f8f8c5463b58b5bd76a81fd0d/tensor2tensor/utils/optimize.py#L397)
   * [Fairseq attention projection](https://github.com/pytorch/fairseq/blob/a59cea594491a636e53dc0ac2fa8ee950a5442ab/fairseq/modules/multihead_attention.py#L98): `VarianceScaling(mode='fan_avg', distribution='uniform', scale=0.5)`
   * ESPNet Conformer FF: `VarianceScaling(mode='fan_avg', distribution='uniform', scale=1.0)`
+  * [gpt-neo](https://github.com/EleutherAI/gpt-neo/blob/c10142583dac11ddf1df5c7c9208bba8ea8f27c4/models/layers.py#L121) ([config](https://github.com/EleutherAI/gpt-neo/blob/c10142583dac11ddf1df5c7c9208bba8ea8f27c4/configs/gpt3_13B_256.json#L29)): `random_normal(stddev=0.02)` and `random_normal(stddev=0.02 / sqrt(n_layer))`
 
 * [PyTorch #18182](https://github.com/pytorch/pytorch/issues/18182)
 * [comment](https://github.com/pytorch/pytorch/issues/18182#issuecomment-659581180)
