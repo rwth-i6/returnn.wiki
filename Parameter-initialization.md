@@ -17,11 +17,11 @@
 # `Linear`
 
 * RETURNN Theano: `VarianceScaling(scale=6.0, mode="fan_avg", distribution="normal")`
-* RETURNN TensorFlow: `GlorotUniform = VarianceScaling(scale=1.0, mode="fan_avg", distribution="uniform")`
+* RETURNN TensorFlow: Glorot uniform = `VarianceScaling(scale=1.0, mode="fan_avg", distribution="uniform")`
+* Keras: Glorot uniform
+* Lingvo: Glorot uniform
 * PyTorch: `uniform(-1/sqrt(fan_in), 1/sqrt(fan_in))`
-* PyTorch proposed: `kaiming_normal(mode='fan_in')`
-* Keras: `glorot_uniform`
-* Lingvo: Xavier uniform
+* PyTorch proposed: `kaiming_normal(mode='fan_in')` = `VarianceScaling(scale=2., mode="fan_in", distribution="normal")`
 
 * [PyTorch #18182](https://github.com/pytorch/pytorch/issues/18182)
 * [comment](https://github.com/pytorch/pytorch/issues/18182#issuecomment-659581180)
