@@ -10,6 +10,7 @@
 * Truncated normal std = std / .87962566103423978, via TF VarianceScaling, Scipy a=-2, b=2 ...
 * Uniform bound = sqrt(3) * std (uniformly draw samples from interval [-bound, bound], results in the given std)
 * fan_in, fan_out: input/output dimension, potentially multiplied by filter sizes (receptive field size) in case of convolution
+  * In PyTorch, fan_in/fan_out might be swapped when the weight is transposed...
 * fan_avg = (fan_in + fan_out) / 2
 * Xavier Glorot ([paper 2010](http://proceedings.mlr.press/v9/glorot10a/glorot10a.pdf)): VarianceScaling(scale=1.0, mode="fan_avg", usually distribution="uniform")
 * Kaiming He ([paper 2015](https://arxiv.org/pdf/1502.01852.pdf)): VarianceScaling(scale=2., mode="fan_in", usually distribution="normal")
