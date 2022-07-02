@@ -3,5 +3,6 @@ This is supposed to provide an overview over different techniques. Some of them 
 - [RETURNN multi-GPU training (using Horovod)](https://returnn.readthedocs.io/en/latest/advanced/multi_gpu.html)
 - [[Distributed TensorFlow]]
 - GShard ...
-- Mesh-TensorFlow
+- [Mesh TensorFlow](https://github.com/tensorflow/mesh)
+- [TensorFlow DTensor](https://www.tensorflow.org/guide/dtensor_overview)
 - ...
