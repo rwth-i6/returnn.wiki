@@ -8,4 +8,4 @@ This is supposed to provide an overview over different techniques. Some of them 
   - used by [GLaM](https://ai.googleblog.com/2021/12/more-efficient-in-context-learning-with.html), [LaMDA](https://arxiv.org/pdf/2201.08239.pdf), some others.
 - [Mesh TensorFlow](https://github.com/tensorflow/mesh)
 - [TensorFlow DTensor](https://www.tensorflow.org/guide/dtensor_overview)
-- Pathways: Asynchronous Distributed Dataflow for ML: [blog](https://blog.google/technology/ai/introducing-pathways-next-generation-ai-architecture/), [paper](https://arxiv.org/abs/2203.12533). used by [PaLM](https://ai.googleblog.com/2022/04/pathways-language-model-palm-scaling-to.html)
+- Pathways: Asynchronous Distributed Dataflow for ML: [blog](https://blog.google/technology/ai/introducing-pathways-next-generation-ai-architecture/), [paper](https://arxiv.org/abs/2203.12533). used by [PaLM](https://ai.googleblog.com/2022/04/pathways-language-model-palm-scaling-to.html). **closed source**
