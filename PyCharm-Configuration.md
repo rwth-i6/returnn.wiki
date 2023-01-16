@@ -16,6 +16,8 @@ This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
     - Ignore Errors: **E111** and **E114** (4 spaces for code/comment)
   - **Python->Missing or empty docstring**
     - Enable weak warning or warning
+  - **General->Line is longer than allowed by code style**
+    - Enable weak warning or warning
 
 **Version Control->Commit Dialog**
   - Commit message inspections:
