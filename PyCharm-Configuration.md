@@ -16,8 +16,6 @@ This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
     - Ignore Errors: **E111** and **E114** (4 spaces for code/comment)
   - **Python->Missing or empty docstring**
     - Enable weak warning or warning
-  - **General->Line is longer than allowed by code style**
-    - Enable weak warning or warning
 
 **Version Control->Commit Dialog**
   - Commit message inspections:
@@ -35,3 +33,5 @@ This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
     - **docs/returnn**
 
 As "Weak Warnings" might be difficult to see in the default style settings, the style can be changed under **Editor->Color Scheme->General** within the category: **Errors and Warnings**.
+
+Note: if PEP8 errors fail to be displayed, add the Python interpreter to the project again, as specified in [this post](https://intellij-support.jetbrains.com/hc/en-us/community/posts/360000041490/comments/360000080199).
