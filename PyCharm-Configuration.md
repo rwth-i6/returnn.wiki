@@ -3,17 +3,17 @@ This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
 
 **Editor->Code Style->Python**
  - change **Scheme** to **Project**
- - **Tabs and Indents**
-   - **Tabsize**: **2**
-   - **Indent**: **2**
-   - **Continuation Indent**: **4**
  - **Wrapping and Braces**
    - Disable all **Align when multiline** options (3 in total, 4 in newer Versions of Pycharm)
 
+**Use black**
+ - See: https://black.readthedocs.io/en/stable/integrations/editors.html
+ - I personally use the BlackConnect plugin now. Go to settings **Tools->BlackConnect**:
+   - Enable all **Trigger** settings
+   - Set **Line length** to 120
+
 **Editor->Inspections**
   - change **Profile** to **Project Default**
-  - **Python->PEP8 coding style violation**
-    - Ignore Errors: **E111** and **E114** (4 spaces for code/comment)
   - **Python->Missing or empty docstring**
     - Enable weak warning or warning
 
@@ -22,9 +22,6 @@ This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
     - enable all options
     - **Limit body line** -> right margin should be **72**
     - **Limit subject line** -> right margin should be **72** 
-
-
-
 
 **Project: returnn->Project Structure**
   - exclude:
