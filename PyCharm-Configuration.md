@@ -2,13 +2,15 @@ In order to conveniently work with PyCharm on RETURNN, some modification to the 
 This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
 
 **Use black**
- - See: https://black.readthedocs.io/en/stable/integrations/editors.html
+ - See [black editor integration doc](https://black.readthedocs.io/en/stable/integrations/editors.html)
  - I personally use the BlackConnect plugin now. Go to settings **Tools->BlackConnect**:
    - Enable all **Trigger** settings
    - Set **Line length** to 120
 
 **Editor->Inspections**
   - change **Profile** to **Project Default**
+  - **Python->PEP8 coding style violation**
+    - Ignore Errors: E203 (see [black](https://black.readthedocs.io/en/stable/faq.html#why-are-flake8-s-e203-and-w503-violated))
   - **Python->Missing or empty docstring**
     - Enable weak warning or warning
 
