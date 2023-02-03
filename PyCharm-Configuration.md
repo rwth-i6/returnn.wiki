@@ -1,11 +1,6 @@
 In order to conveniently work with PyCharm on RETURNN, some modification to the settings can be made.
 This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
 
-**Editor->Code Style->Python**
- - change **Scheme** to **Project**
- - **Wrapping and Braces**
-   - Disable all **Align when multiline** options (3 in total, 4 in newer Versions of Pycharm)
-
 **Use black**
  - See: https://black.readthedocs.io/en/stable/integrations/editors.html
  - I personally use the BlackConnect plugin now. Go to settings **Tools->BlackConnect**:
