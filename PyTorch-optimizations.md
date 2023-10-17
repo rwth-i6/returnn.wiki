@@ -11,4 +11,5 @@ Potential optimizations (speed and/or memory):
 
 References:
 
+* [PyTorch Tutorials > PyTorch Recipes > Performance Tuning Guide](https://pytorch.org/tutorials/recipes/recipes/tuning_guide.html)
 * [[Benchmark] HF Trainer on RTX-3090](https://github.com/huggingface/transformers/issues/14608), many interesting benchmarks: fp16, bf16, tf32, grad accum, grad checkpointing, batch size, adamw apex fused
