@@ -1,5 +1,6 @@
 This is supposed to provide an overview over different techniques. Some of them already supported, or partially supported, or not yet implemented (but all could be done).
 
+- [[Distributed PyTorch]]
 - [RETURNN multi-GPU training (using Horovod)](https://returnn.readthedocs.io/en/latest/advanced/multi_gpu.html)
 - [[Distributed TensorFlow]]
 - GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding: [paper](https://arxiv.org/abs/2006.16668)
