@@ -72,3 +72,4 @@ Other resources:
 
 - [Practical Recommendations for Gradient-Based Training of Deep Architectures, Yoshua Bengio, 2012](https://arxiv.org/pdf/1206.5533.pdf)
 - [A Recipe for Training Neural Networks, Andrej Karpathy, 2019](http://karpathy.github.io/2019/04/25/recipe/)
+- [Google Brain - Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook)
