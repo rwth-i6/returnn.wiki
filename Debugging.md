@@ -16,5 +16,5 @@ For a Sisyphus ReturnnTrainingJob, go into the `work` dir, run:
 ```
 python3 .../returnn/rnn.py ../output/returnn.config \
   ++dry_run 1 ++use_dummy_datasets 1 ++batching default ++num_epochs 1000 \
-  ++watch_memory 1 ++torch_distributed None ++use_horovod 0
+  ++use_train_proc_manager 0 ++watch_memory 1 ++torch_distributed None ++use_horovod 0
 ```
