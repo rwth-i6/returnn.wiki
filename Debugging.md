@@ -8,7 +8,7 @@
 * [Albert Zeyer - debugging wiki](https://github.com/albertz/wiki/blob/master/debugging.md)
 * [Albert Zeyer - profiling wiki](https://github.com/albertz/wiki/blob/master/profiling.md)
 
-# Some examples
+# Examples
 
 ## Using dummy dataset
 
