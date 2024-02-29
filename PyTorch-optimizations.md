@@ -2,7 +2,7 @@ This is just an overview and collection of references.
 
 Potential optimizations (speed and/or memory):
 
-* Distributed / Multi GPU training. RETURNN config: check `torch_distributed`
+* [Distributed / Multi GPU training](https://returnn.readthedocs.io/en/latest/advanced/multi_gpu.html). RETURNN config: check `torch_distributed`
 * Automatic mixed precision (AMP), e.g. to use float16 (fp16). RETURNN config: `torch_amp = "float16"`
 * PyTorch scripting and tracing (https://github.com/rwth-i6/returnn/issues/1436)
 * `torch.compile`
