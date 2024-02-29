@@ -13,7 +13,7 @@ Potential optimizations (speed and/or memory):
 
 To find potential bottlenecks in the code:
 
-* Profiling.
+* [Profiling](https://returnn.readthedocs.io/en/latest/advanced/profiling.html)
 * [`torch.cuda.set_sync_debug_mode`](https://pytorch.org/docs/stable/generated/torch.cuda.set_sync_debug_mode.html)
 
 References:
