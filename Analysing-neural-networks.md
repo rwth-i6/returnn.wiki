@@ -21,6 +21,8 @@ This is not technical here. For technical questions like how to actually collect
   Calculate some statistics (min, max, mean, var; also running statistics).
 
 - Trainable parameter values. Calculate statistics.
+  
+  - Relative changes of the parameters across training. How much variance. Diff across epochs. E.g. [compare_epochs.py](https://github.com/k2-fsa/analyze_diagnostics/blob/master/compare_epochs.py).
 
 - Gradients. Both w.r.t. the layer activities, and also parameters. Calculate statistics.
 
