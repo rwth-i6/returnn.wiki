@@ -77,3 +77,4 @@ Other resources:
 - [Google Brain - Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook)
 - [Stas Bekman - ML debugging](https://github.com/stas00/ml-engineering/tree/master/debug)
   - [Understanding Training Loss Patterns](https://github.com/stas00/ml-engineering/blob/master/instabilities/training-loss-patterns.md)
+- [What should I do when my neural network doesn't learn?](https://stats.stackexchange.com/questions/352036/what-should-i-do-when-my-neural-network-doesnt-learn)
