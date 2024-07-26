@@ -28,6 +28,9 @@ This Guide is for PyCharm 2020.1.2, but should work for other versions as well.
     - **docs/api**
     - **docs/returnn**
 
+**Build, Execution, Deployment | Python Debugger**
+  - Enable **Drop into debugger on failed tests**
+
 As "Weak Warnings" might be difficult to see in the default style settings, the style can be changed under **Editor->Color Scheme->General** within the category: **Errors and Warnings**.
 
 Note: if PEP8 errors fail to be displayed, add the Python interpreter to the project again, as specified in [this post](https://intellij-support.jetbrains.com/hc/en-us/community/posts/360000041490/comments/360000080199).
