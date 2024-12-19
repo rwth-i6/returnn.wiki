@@ -16,5 +16,10 @@ def startup_callback(*, config, **kwargs):
        import pydevd_pycharm
        pydevd_pycharm.settrace("login18-1", port=31337, suspend=False)
 ```
-Then it jumps into the debugger and I can debug as usual, just like it would be if this is local. Note that [[distributed PyTorch]] (rendezvous, c10d, etc) has multiple timeouts, which might become a problem, although this does not seem a problem so far for me.
+Then it jumps into the debugger and I can debug as usual, just like it would be if this is local.
+
+(Note that [[distributed PyTorch]] (rendezvous, c10d, etc) has multiple timeouts, which might become a problem, although this does not seem a problem so far for me.)
+
 (I had another stupid problem before, that I started the training in an interactive session with `srun ... --pty bash -i`, but i forgot to set the memory, and then my procs died, which can also happen because of timeout or other reasons, and only later i found via dmesg that the cgroup OOM killer killed them. This caused very weird behavior, because they were crashing mostly at similar locations, but not exactly the same.)
+
+(Note, PyCharm 2024.3 has some bug where the connection just hangs: [PY-77357, including a workaround](https://youtrack.jetbrains.com/issue/PY-77357/Python-Debug-Server-with-pydevd-pycharm-stopped-working-in-2024.3))
