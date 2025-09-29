@@ -5,6 +5,8 @@
 HuggingFace audio datasets have some special structure.
 https://huggingface.co/docs/hub/en/datasets-audio
 
+Also see: https://huggingface.co/spaces/hf-audio/open_asr_leaderboard
+
 Examples:
 https://huggingface.co/datasets/openslr/librispeech_asr
 ```
@@ -27,7 +29,7 @@ https://huggingface.co/datasets/speechcolab/gigaspeech
     'audio': 
         {
             # in streaming mode 'path' will be 'xs_chunks_0000/YOU0000000315_S0000660.wav'
-            'path': '/home/user/.cache/huggingface/datasets/downloads/extracted/9d48cf31/xs_chunks_0000/YOU0000000315_S0000660.wav', 
+            'path': '/home/user/.cache/.../YOU0000000315_S0000660.wav', 
             'array': array([0.0005188 , 0.00085449, 0.00012207, ..., 0.00125122, 0.00076294, 0.00036621], dtype=float32), 
             'sampling_rate': 16000
         }, 
@@ -39,5 +41,29 @@ https://huggingface.co/datasets/speechcolab/gigaspeech
     'source': 2, 
     'category': 24,
     'original_full_path': 'audio/youtube/P0004/YOU0000000315.opus'
+}
+```
+https://huggingface.co/datasets/kensho/spgispeech
+```
+{
+    'wav_filename': '32bcf9c9dc707fb61a04290e296f31eb/99.wav',
+    'audio': {
+        'path': '/home/user/.cache/.../99.wav',
+        'array': array([-0.00039673, -0.00057983, -0.00057983, ..., -0.0007019 , -0.00027466,  0.00021362], dtype=float32),
+        'sampling_rate': 16000
+    },
+    'wav_filesize': 292844,
+    'transcript': 'This is proving to be true, and through ... in 2017. As a reminder,'
+}
+```
+https://huggingface.co/datasets/hf-audio/esb-datasets-test-only-sorted
+```
+{
+  'dataset': 'librispeech', 
+  'audio': {'path': '/home/sanchit-gandhi/.cache/.../374-180298-0000.flac',
+      'array': array([ 7.01904297e-04,  7.32421875e-04,  7.32421875e-04, ..., -2.74658203e-04, -1.83105469e-04, -3.05175781e-05]),
+      'sampling_rate': 16000},
+    'text': 'chapter sixteen i might have told you of the beginning of this liaison ...',
+    'id': '374-180298-0000'
 }
 ```
