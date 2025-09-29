@@ -63,7 +63,7 @@ https://huggingface.co/datasets/hf-audio/esb-datasets-test-only-sorted
   'audio': {'path': '/home/sanchit-gandhi/.cache/.../374-180298-0000.flac',
       'array': array([ 7.01904297e-04,  7.32421875e-04,  7.32421875e-04, ..., -2.74658203e-04, -1.83105469e-04, -3.05175781e-05]),
       'sampling_rate': 16000},
-    'text': 'chapter sixteen i might have told you of the beginning of this liaison ...',
-    'id': '374-180298-0000'
+  'text': 'chapter sixteen i might have told you of the beginning of this liaison ...',
+  'id': '374-180298-0000'
 }
 ```
