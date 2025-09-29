@@ -4,6 +4,7 @@
 
 HuggingFace audio datasets have some special structure.
 https://huggingface.co/docs/hub/en/datasets-audio
+https://huggingface.co/docs/datasets/en/about_dataset_features#audio-feature
 
 Also see: https://huggingface.co/spaces/hf-audio/open_asr_leaderboard
 
