@@ -68,6 +68,26 @@ https://huggingface.co/datasets/hf-audio/esb-datasets-test-only-sorted
   'id': '374-180298-0000'
 }
 ```
+https://huggingface.co/datasets/mozilla-foundation/common_voice_17_0
+```
+{
+  'client_id': 'd59478fbc1ee646a28a3c652a1...6ae9c7afc5', 
+  'path': 'et/clips/common_voice_et_18318995.mp3', 
+  'audio': {
+    'path': 'et/clips/common_voice_et_18318995.mp3', 
+    'array': array([-0.00048828, -0.00018311, -0.00137329, ...,  0.00079346, 0.00091553,  0.00085449], dtype=float32), 
+    'sampling_rate': 48000
+  }, 
+  'sentence': 'Tasub kokku saada inimestega, keda tunned juba ammust ajast saati.', 
+  'up_votes': 2, 
+  'down_votes': 0, 
+  'age': 'twenties', 
+  'gender': 'male', 
+  'accent': '', 
+  'locale': 'et', 
+  'segment': ''
+}
+```
 https://huggingface.co/datasets/espnet/yodas
 ```
 {'id': '9774',
