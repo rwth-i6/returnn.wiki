@@ -67,3 +67,24 @@ https://huggingface.co/datasets/hf-audio/esb-datasets-test-only-sorted
   'id': '374-180298-0000'
 }
 ```
+https://huggingface.co/datasets/espnet/yodas
+```
+{'id': '9774',
+ 'utt_id': 'YoRjzEnRcqu-00000-00000716-00000819',
+ 'audio': {
+   'path': None,
+   'array': array([-0.009552  , -0.01086426, -0.012146  , ..., -0.01992798, -0.01885986, -0.01074219]),
+   'sampling_rate': 16000},
+ 'text': 'There is a saying'}
+```
+https://huggingface.co/datasets/MLCommons/peoples_speech
+```
+{"id": "gov_DOT_uscourts_DOT_scotus_..._mp3_00002.flac",
+ "audio": {
+   "path": "gov_DOT_..._mp3_00002.flac",
+   "array": array([-6.10351562e-05, ...]),
+   "sampling_rate": 16000
+ },
+ "duration_ms": 14490,
+ "text": "contends that the suspension clause requires a [...]"}
+```
