@@ -88,3 +88,12 @@ https://huggingface.co/datasets/MLCommons/peoples_speech
  "duration_ms": 14490,
  "text": "contends that the suspension clause requires a [...]"}
 ```
+https://huggingface.co/datasets/speechbrain/LoquaciousSet
+```
+"ID": "20091124-0900-PLENARY-18-en_20091124-22:35:55_9",
+"duration": 17.120001,
+"wav": <{"decode": false, "_type": "Audio"}>,
+"spk_id": "1309",
+"sex": "male",
+"text": "AND WHAT ABOUT INTEROPERABILITY ... OF INTEROPERABILITY"
+```
